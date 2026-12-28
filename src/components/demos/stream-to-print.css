@@ -1,0 +1,127 @@
+.label-demo {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.label-inputs { padding: clamp(18px, 3.3vw, 28px); }
+.label-inputs legend { margin-bottom: 12px; font-weight: 560; letter-spacing: -.02em; }
+.label-inputs fieldset :is(button, label) {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  gap: 9px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  min-height: 45px;
+  padding: 7px 10px;
+  font-size: 15px;
+  border-radius: 5px;
+}
+.label-inputs fieldset span { font-size: 13px; font-weight: 530; color: var(--subtle); }
+.label-inputs fieldset button:hover { background: var(--muted); }
+.label-inputs fieldset :is(button[aria-pressed="true"], label[data-active="true"]) {
+  background: color-mix(in srgb, var(--accent) 9%, var(--background));
+  box-shadow: inset 3px 0 var(--accent);
+}
+.label-inputs fieldset :is(button[aria-pressed="true"], label[data-active="true"]) span { color: var(--accent); }
+.label-inputs input {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  border-bottom: 1px dashed var(--border);
+  padding-block: 2px;
+}
+.label-inputs input::placeholder { color: var(--subtle); }
+.label-filters {
+  gap: 6px;
+  border-top: 1px solid var(--edge);
+  margin-top: 14px;
+  padding-top: 17px;
+  font-size: 14px;
+  font-weight: 490;
+}
+.label-filters span { margin-right: auto; }
+.label-filters button {
+  min-height: 40px;
+  padding: 0 12px;
+  font: 500 13px/1.2 var(--font-mono);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.label-filters button:hover { border-color: var(--accent); }
+.label-filters button[aria-pressed="true"] {
+  color: var(--background);
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.label-printer {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  background-color: var(--muted);
+  background-image: radial-gradient(var(--edge) .9px, transparent 1px);
+  background-size: 14px 14px;
+  border-left: 1px solid var(--edge);
+}
+.printer-slot {
+  width: 230px;
+  height: 9px;
+  border-radius: 10px;
+  background: #252824;
+  box-shadow: 0 1px 1px #fff6, inset 1px 3px 4px #000a;
+}
+.paper-feed, .label-skip { height: 166px; }
+.paper-feed { overflow: hidden; margin-top: -4px; padding-inline: 10px; }
+.order-label {
+  display: block;
+  width: 194px;
+  padding: 24px 20px 20px;
+  background: linear-gradient(#bbb9b2, #fffef8 16%);
+  color: #242421;
+  font-family: var(--font-mono);
+  box-shadow: 0 4px 8px #1415101c;
+  animation: feed-label .35s ease-out;
+}
+.order-label::after {
+  content: "";
+  display: block;
+  height: 5px;
+  margin: 20px -20px -25px;
+  background: linear-gradient(135deg, #fffef8 50%, transparent 51%) 0 0 / 8px 8px repeat-x,
+              linear-gradient(225deg, #fffef8 50%, transparent 51%) 0 0 / 8px 8px repeat-x;
+}
+@keyframes feed-label { from { transform: translateY(-100%); } }
+.label-buyer { display: block; font-size: 19px; font-weight: 590; letter-spacing: -.04em; }
+.label-pair {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px dashed;
+  margin-top: 10px;
+  padding-top: 9px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.label-pair span + span { text-align: right; }
+.label-pair strong { display: block; font-size: 26px; line-height: 1.2; font-weight: 620; }
+.label-skip {
+  align-content: center;
+  width: 200px;
+  text-align: center;
+  color: var(--secondary);
+  text-wrap: balance;
+  font-size: 14px;
+}
+.label-skip strong { display: block; margin-bottom: 5px; font-size: 17px; font-weight: 560; }
+@media (max-width: 720px) {
+  .label-demo { grid-template-columns: minmax(0, 1fr); }
+  .label-inputs { padding: 16px; }
+  .label-printer { border: 0; border-top: 1px solid var(--edge); padding-block: 24px 8px; }
+}
+@media (max-width: 420px) {
+  .label-inputs fieldset :is(button, label) { font-size: 14px; grid-template-columns: 62px 1fr; }
+  .label-filters { font-size: 13px; }
+  .label-filters button { padding-inline: 8px; font-size: 12px; }
+}
+@media (scripting: none), print { .label-demo { display: none; } }

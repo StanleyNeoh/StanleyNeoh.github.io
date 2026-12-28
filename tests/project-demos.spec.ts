@@ -1,5 +1,31 @@
 import { expect, test } from "@playwright/test";
 
+test("StreamToPrint only makes a label for a complete order in the chosen format", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("./writeups/stream-to-print/");
+  await expect(page.getByRole("link", { name: "Open app" })).toHaveAttribute("href", "https://streamtoprint.ankvale.com/");
+  const preview = page.getByRole("status", { name: "Thermal label" });
+  const fields = preview.locator(".label-buyer, strong");
+  await expect(fields).toHaveText(["Mei Tan", "A17", "2"]);
+  await page.getByRole("button", { name: /Is A17 still available/ }).click();
+  await expect(preview).toContainText("No label");
+  await page.getByRole("button", { name: /Priya/ }).click();
+  await expect(preview).toContainText("Switch to the + format");
+  await page.keyboard.press("Tab");
+  await expect(preview).toContainText("Switch to the + format");
+  await page.getByRole("button", { name: "A17 +2", exact: true }).click();
+  await expect(fields).toHaveText(["Priya", "B04", "3"]);
+  const custom = page.getByRole("textbox", { name: "Your comment" });
+  await custom.fill("P22 + 14");
+  await expect(fields).toHaveText(["You", "P22", "14"]);
+  for (const comment of ["P22 +0", "P22 +101", "Do you have P22 +3?", "P22 +3 please", "P22 x5"]) {
+    await custom.fill(comment);
+    await expect(preview).toContainText("No label");
+  }
+  await page.getByRole("button", { name: "A17 x2", exact: true }).press("Enter");
+  await expect(fields).toHaveText(["You", "P22", "5"]);
+});
+
 test("sample orders consume the best prices first and stop on an empty book", async ({ page }) => {
   await page.goto("./writeups/cpp-orderbook/");
   const buy = page.getByRole("button", { name: "Buy 100" });

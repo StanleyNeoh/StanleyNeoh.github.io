@@ -55,12 +55,12 @@ test("the notebook has a matching puzzle, direct routes and a downloadable résu
 test("Projects shows precisely the published, featured write-ups with their public links", async ({ page }) => {
   await page.goto("./projects/");
   await expect(page.locator(".project")).toHaveCount(projects.length);
-  for (const { project, slug, source, site, cover } of projects) {
+  for (const { project, slug, source, site, icon, cover } of projects) {
     const item = page.locator(".project").filter({ has: page.getByRole("heading", { name: project, exact: true }) });
     await expect(item.locator(".project-links a").first()).toHaveAttribute("href", new RegExp(`/writeups/${slug}/?$`));
-    if (cover) {
+    if (icon || cover) {
       const image = item.locator("img");
-      await expect(image).toHaveAttribute("src", basePath + cover);
+      await expect(image).toHaveAttribute("src", basePath + (icon || cover));
       await image.evaluate((el: HTMLImageElement) => el.decode());
     }
     if (source) await expect(item.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", source);

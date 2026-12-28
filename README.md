@@ -61,7 +61,7 @@ source: https://github.com/StanleyNeoh/alwayspcn
 tools: [TypeScript, Leaflet, OpenStreetMap]
 ```
 
-Projects need a name and at least one public HTTPS link (`site` or `source`). The Projects page uses the article’s description and links back to the full write-up. Set `featured: false` to keep it in Write-ups alone. An optional `cover` points to a screenshot under `public/`. The `tools` list supplies optional keywords. Both indexes sort by month, newest first.
+Projects need a name and at least one public HTTPS link (`site` or `source`). The Projects page uses the article’s description and links back to the full write-up. Set `featured: false` to keep it in Write-ups alone. For artwork, use `cover` for a screenshot or `icon` for a square app icon, as in [StreamToPrint](content/writeups/stream-to-print.md). Both paths start at `public/`. The `tools` list supplies optional keywords. Both indexes sort by month, newest first.
 
 ### Interactive examples
 

@@ -3,6 +3,12 @@ import { publicPath } from "@/lib/public-path";
 import type { Writeup } from "@/lib/writeups/catalog";
 
 export function ProjectPreview({ info }: { info: Writeup }) {
+  if (info.icon) {
+    return (
+      <Image className="project-preview project-icon" src={publicPath(info.icon)} alt=""
+        width={320} height={320} unoptimized />
+    );
+  }
   if (info.cover) {
     return (
       <Image className="project-preview" src={publicPath(info.cover)} alt=""

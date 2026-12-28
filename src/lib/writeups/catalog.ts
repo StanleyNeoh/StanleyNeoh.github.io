@@ -8,6 +8,10 @@ import { z } from "zod";
 const directory = join(process.cwd(), "content", "writeups");
 const monthFormatter = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" });
 const httpsUrl = z.url({ protocol: /^https$/ });
+const projectImage = z.templateLiteral(["/", z.string()]).refine(
+  (path) => /^\/(?:[\w-]+\/)*[\w.-]+\.(webp|png|jpe?g)$/i.test(path),
+  "Use a local image path such as /alwayspcn/cover.webp",
+);
 
 const frontMatter = z.strictObject({
   title: z.string().trim().min(1),
@@ -17,14 +21,12 @@ const frontMatter = z.strictObject({
   project: z.string().trim().min(1).optional(),
   source: httpsUrl.optional(),
   site: httpsUrl.optional(),
-  cover: z.templateLiteral(["/", z.string()]).refine(
-    (path) => /^\/(?:[\w-]+\/)*[\w.-]+\.(webp|png|jpe?g)$/i.test(path),
-    "Use a screenshot path such as /alwayspcn/cover.webp",
-  ).optional(),
+  cover: projectImage.optional(),
+  icon: projectImage.optional(),
   tools: z.array(z.string().min(1)).default([]),
   published: z.boolean().default(true),
   featured: z.boolean().default(false),
-  demo: z.enum(["drawbridge", "arenas", "routes", "search", "orders", "particles", "chip8", "pattern"]).optional(),
+  demo: z.enum(["drawbridge", "arenas", "routes", "labels", "search", "orders", "particles", "chip8", "pattern"]).optional(),
 }).refine((post) => !post.featured || (post.project && (post.source || post.site)), {
   message: "Featured projects need a project name and a public source or site URL.",
 });
