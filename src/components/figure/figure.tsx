@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { ArrowLeft, ArrowRight, Move, Pause, Play, RotateCcw } from "lucide-react";
 import { motion } from "framer-motion";
+import { publicPath } from "@/lib/public-path";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { mountFigure } from "./mount";
 
@@ -137,9 +138,9 @@ export function Figure() {
           onKeyDown={onKeyDown}
         />
         <picture className="plot-poster pointer-events-none absolute inset-0">
-          <source srcSet="/trefoil-mobile.webp" media="(max-width: 740px)" />
+          <source srcSet={publicPath("/trefoil-mobile.webp")} media="(max-width: 740px)" />
           <img
-            src="/trefoil.webp"
+            src={publicPath("/trefoil.webp")}
             alt=""
             fetchPriority="high"
             width={560}

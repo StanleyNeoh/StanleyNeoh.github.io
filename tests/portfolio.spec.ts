@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 
 async function openPortfolio(page: Page) {
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator("time")).toHaveText(/^\d\d:\d\d:\d\d SGT$/);
 }
 
@@ -25,7 +25,7 @@ test("home, original resume, dates and both WorldQuant roles", async ({ page, re
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Stanley Neoh");
   await expect(page.locator(".bio")).toContainText("D1 Asia team in 2027");
   const url = await page.locator(".resume-link").getAttribute("href");
-  expect(url).toBe("/Stanley_Neoh_Resume.pdf");
+  expect(url).toBe(new URL("Stanley_Neoh_Resume.pdf", page.url()).pathname);
   const pdf = await request.get(url!);
   expect(pdf.headers()["content-type"]).toContain("application/pdf");
   expect((await pdf.body()).equals(await readFile("public/Stanley_Neoh_Resume.pdf"))).toBe(true);
@@ -256,15 +256,56 @@ test("static first paint contains the portrait, figure, roles and all five sourc
   baseURL,
 }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.getByRole("img", { name: "Stanley Neoh" })).toBeVisible();
   await expect(page.locator(".project-source:visible")).toHaveCount(5);
   await expect(page.locator("#work-worldquant")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Quantitative Researcher" })).toBeVisible();
   const poster = page.locator(".plot-poster img");
   await expect(poster).toBeVisible();
-  await expect(poster).toHaveJSProperty("currentSrc", baseURL + "/trefoil.webp");
+  await expect(poster).toHaveJSProperty("currentSrc", new URL("trefoil.webp", baseURL).href);
   await page.setViewportSize({ width: 375, height: 812 });
-  await expect(poster).toHaveJSProperty("currentSrc", baseURL + "/trefoil-mobile.webp");
+  await expect(poster).toHaveJSProperty("currentSrc", new URL("trefoil-mobile.webp", baseURL).href);
   await page.close();
 });
+
+if (process.env.PAGES_URL) {
+  const published = new URL(process.env.PAGES_URL);
+  published.pathname = published.pathname.replace(/\/?$/, "/");
+
+  test("Pages serves the complete site and sharing metadata under its published path", async ({
+    page,
+    request,
+  }) => {
+    const failures: string[] = [];
+    page.on("response", (response) => {
+      if (response.status() >= 400) failures.push(response.url());
+    });
+    const worker = page.waitForEvent("worker");
+    await openPortfolio(page);
+    expect(new URL((await worker).url()).pathname).toContain(published.pathname + "_next/");
+    await expect(page.locator(".plot-stage")).toHaveAttribute("data-ready", "true");
+
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", published.href);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", published.href);
+    const image = await page.locator('meta[property="og:image"]').getAttribute("content");
+    expect(image?.split("?")[0]).toBe(new URL("opengraph-image.png", published).href);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", image!);
+    expect((await request.get(new URL(image!).pathname)).ok()).toBe(true);
+
+    // The poster is hidden once the worker paints. Decode it along with the
+    // offscreen logos without relying on the element remaining visible.
+    const images = await page.evaluate(() =>
+      Promise.all(Array.from(document.images, async (img) => {
+        img.loading = "eager";
+        await img.decode();
+        return img.currentSrc;
+      })),
+    );
+    for (const src of images) {
+      expect(new URL(src).pathname.startsWith(published.pathname)).toBe(true);
+      expect(src).not.toContain("/_next/image?");
+    }
+    expect(failures).toEqual([]);
+  });
+}

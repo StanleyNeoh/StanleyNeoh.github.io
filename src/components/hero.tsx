@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowDown, Mail, MapPin } from "lucide-react";
-import portrait from "@/app/stanley-neoh.png";
+import portrait from "@/app/stanley-neoh.webp";
 import { profile } from "@/lib/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 import { LocalTime } from "./local-time";
@@ -16,7 +16,7 @@ export function Hero() {
               src={portrait}
               alt="Stanley Neoh"
               fill
-              sizes="(max-width: 600px) 84px, 104px"
+              unoptimized
               preload
             />
           </div>

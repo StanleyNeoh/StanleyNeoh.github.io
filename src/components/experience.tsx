@@ -6,6 +6,7 @@ import { Minus, Plus } from "lucide-react";
 import { motion } from "framer-motion";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { experience, type Company } from "@/lib/portfolio";
+import { publicPath } from "@/lib/public-path";
 import { SectionHead } from "./section-head";
 import "./experience.css";
 
@@ -48,7 +49,7 @@ export function ExperienceSection() {
                   <span
                     className={`company-mark mark-${id} flex shrink-0 items-center justify-center overflow-hidden`}
                   >
-                    <Image src={`/marks/${id}.png`} width={46} height={46} alt="" />
+                    <Image src={publicPath(`/marks/${id}.png`)} width={46} height={46} alt="" />
                   </span>
                   <span className="company-name">{company}</span>
                   <span className="position">

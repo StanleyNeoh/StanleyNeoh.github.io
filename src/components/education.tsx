@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Plus } from "lucide-react";
+import { publicPath } from "@/lib/public-path";
 import { SectionHead } from "./section-head";
 import "./education.css";
 
@@ -15,7 +16,7 @@ function School({ logo, name, period }: { logo: string; name: string; period: st
   return (
     <div className="school flex items-center">
       <div className={`school-mark school-${logo} flex items-center justify-center`}>
-        <Image width={48} height={48} src={`/marks/${logo}.png`} alt="" />
+        <Image width={48} height={48} src={publicPath(`/marks/${logo}.png`)} alt="" />
       </div>
       <div>
         <h3>{name}</h3>

@@ -1,6 +1,11 @@
 import { defineConfig } from "@playwright/test";
 
-const baseURL = "http://127.0.0.1:3100";
+const pagesUrl = process.env.PAGES_URL;
+const path = pagesUrl ? new URL(pagesUrl).pathname.replace(/\/$/, "") : "";
+const baseURL = `http://127.0.0.1:3100${path}/`;
+const serve = pagesUrl
+  ? "node tests/serve-pages.mjs"
+  : "npm run start -- --hostname 127.0.0.1 --port 3100";
 
 export default defineConfig({
   testDir: "./tests",
@@ -8,9 +13,10 @@ export default defineConfig({
   reporter: "list",
   use: { baseURL, browserName: "chromium", reducedMotion: "reduce", trace: "retain-on-failure" },
   webServer: {
-    command: "npm run build && npm run start -- --hostname 127.0.0.1 --port 3100",
+    command: `npm run build && ${serve}`,
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: !process.env.CI && !pagesUrl,
+    stdout: "pipe",
     timeout: 120_000,
   },
 });

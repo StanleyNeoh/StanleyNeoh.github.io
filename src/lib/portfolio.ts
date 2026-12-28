@@ -1,10 +1,12 @@
+import { publicPath } from "./public-path";
+
 export const profile = {
   name: "Stanley Neoh",
   fullName: "Stanley Neoh Jia Jun",
   email: "neohstanley@gmail.com",
   github: "https://github.com/StanleyNeoh",
   linkedin: "https://www.linkedin.com/in/stanleyneoh/",
-  resume: "/Stanley_Neoh_Resume.pdf",
+  resume: publicPath("/Stanley_Neoh_Resume.pdf"),
 };
 
 export const navigation = [

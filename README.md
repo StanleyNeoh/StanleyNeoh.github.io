@@ -34,21 +34,39 @@ The Playwright suite builds the site and runs it on port 3100. It covers the ré
 
 ## Publishing
 
-For a custom domain, set `SITE_URL` to the full public origin, including `https://`, **before building**. This sets the canonical URL and the absolute address of the social sharing image. On Vercel, the project production URL is used automatically when available.
+### GitHub Pages
+
+The portfolio URL is [stanleyneoh.github.io](https://stanleyneoh.github.io/). In [Settings → Pages](https://github.com/StanleyNeoh/StanleyNeoh.github.io/settings/pages), set **Build and deployment → Source** to **GitHub Actions**.
+
+Each push to `master` runs the [Pages workflow](.github/workflows/pages.yml). It reads the site URL from GitHub, builds the static site, runs the browser tests against that export and publishes `out/` if the checks pass. You can also run it manually from [Actions](https://github.com/StanleyNeoh/StanleyNeoh.github.io/actions/workflows/pages.yml).
+
+To reproduce the Pages build and tests locally after installing Chromium, run
+
+```sh
+PAGES_URL=https://stanleyneoh.github.io npm test
+```
+
+Use the same `PAGES_URL` with `npm run build` to generate just the static files. The URL sets the path for assets, the résumé, the canonical link and social previews. If you connect a custom domain, the next workflow run picks it up from GitHub.
+
+### Next.js server
+
+Leave `PAGES_URL` unset for a server deployment. Set `SITE_URL` to the full public origin, including `https://`, before building. On Vercel, the project production URL is used automatically when available.
 
 ```sh
 npm run build
 npm start
 ```
 
-The site uses the Next.js image optimizer. Use a host that runs Next.js. The [linked résumé](public/Stanley_Neoh_Resume.pdf) is the original PDF. It contains a phone number and predates the incoming Citadel Securities role. Replace it with a public copy if needed.
+### Résumé and print
+
+The [linked résumé](public/Stanley_Neoh_Resume.pdf) is the original PDF. It contains a phone number and predates the incoming Citadel Securities role. Replace it with a public copy if needed.
 
 The browser’s **Print** or **Save as PDF** command produces a separate portfolio with the 2027 role, every experience entry and all five projects. The [print styles](src/app/print.css) support A4 and US Letter.
 
 ## Editing the site
 
 - [Profile, links, employment and project descriptions](src/lib/portfolio.ts) contain the main portfolio data. The [introduction](src/components/hero.tsx), [education](src/components/education.tsx) and [metadata](src/app/layout.tsx) also contain personal details.
-- The [portrait](src/app/stanley-neoh.png) and [social sharing image](src/app/opengraph-image.png) are separate assets. Update both when changing the photograph.
+- The page uses a [384-pixel WebP portrait](src/app/stanley-neoh.webp) so it loads quickly on GitHub Pages. The [original photograph](src/app/stanley-neoh.png) and [social sharing image](src/app/opengraph-image.png) are separate files. Update all three when changing the photograph.
 - [Mathematical figures](src/components/figure/) are generated from point coordinates. The renderer uses a worker when possible, pauses outside the viewport and falls back to a 2D canvas without WebGL. The two `trefoil*.webp` files in `public` show the first frame while it loads.
 - [Project demonstrations](src/components/projects/) use small local examples to illustrate each project. The order book uses simulated orders. Each project links to its full implementation on GitHub.
 
