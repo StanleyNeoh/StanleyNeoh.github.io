@@ -1,0 +1,33 @@
+.experience-heading .text-link { min-height: 38px; }
+.job { border-top: 1px solid var(--edge); padding-block: 24px 26px; }
+.job:last-child { padding-bottom: 0; }
+.job-heading { gap: 15px; }
+.job-heading :is(h2, h3) {
+  font: 540 clamp(23px, 3.3vw, 29px)/1.22 var(--font-serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.job-heading span { flex-shrink: 0; font-size: 14px; color: var(--subtle); font-variant-numeric: tabular-nums; }
+.position, .job-summary { font-size: 16px; letter-spacing: -.015em; line-height: 1.55; text-wrap: pretty; }
+.position { margin-top: 5px; font-weight: 510; }
+.job-summary { color: var(--secondary); margin-top: 6px; }
+#education-heading {
+  font: 460 clamp(34px, 5vw, 46px)/1.15 var(--font-serif);
+  letter-spacing: -.045em;
+  margin-block: clamp(55px, 7vw, 84px) 25px;
+}
+@media (max-width: 600px) {
+  .job { padding-block: 20px; }
+  .job-heading { gap: 4px 15px; flex-wrap: wrap; }
+  .job-heading span { font-size: 12.5px; }
+  .position, .job-summary { font-size: 15px; }
+}
+@media print {
+  .job { padding-block: 3mm; break-inside: avoid; }
+  .experience-heading .page-title { font-size: 27pt; margin-bottom: 4mm; }
+  .experience-heading .text-link { display: none; }
+  .job-heading :is(h2, h3) { font-size: 14pt; }
+  .job-heading span { font-size: 9pt; }
+  .position, .job-summary { font-size: 10pt; margin-top: .7mm; line-height: 1.38; }
+  #education-heading { font-size: 20pt; margin-block: 6mm 3mm; }
+}

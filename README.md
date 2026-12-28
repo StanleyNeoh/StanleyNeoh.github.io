@@ -1,73 +1,100 @@
-# Stanley Neoh’s portfolio
+# Stanley Neoh’s notebook
 
-This portfolio showcases my work in quantitative research and C++ engineering. I used the Next.js App Router, TypeScript, Tailwind CSS, Framer Motion and Three.js. The page is prerendered, with three interactive mathematical figures and five project demos that run in the browser.
+[Home](https://stanleyneoh.github.io/) · [Experience](https://stanleyneoh.github.io/experience/) · [Projects](https://stanleyneoh.github.io/projects/) · [Write-ups](https://stanleyneoh.github.io/writeups/)
 
-## How I built it from my phone
+My portfolio starts with a question. Where does `A?A` match in `ABRACADABRA`? You can slide the pattern along the text, then follow the calculation through [nine interactive diagrams](content/writeups/dft-string.md).
 
-I built this portfolio from my phone by connecting to **T3 Code** running on my virtual private server (VPS). I guided **GPT-6.3 Astra** through chat while it edited the project files, ran the Next.js development server and tested the site on the VPS.
+## Built from my phone
 
-I started by sharing my résumé, a headshot and a short design brief. I picked the stack and asked for something “quanty and techy” that would still look professional. As the site took shape, I asked Astra for screenshots of each section so I could review both desktop and mobile layouts on my phone.
+I ran **T3 Code on my VPS** and connected to it from my phone. I shared my résumé, a photo and a design brief with **GPT-6.3 Astra**. I reviewed screenshots on my phone and sent feedback in chat and voice notes. The VPS ran the editor, Next.js development server, Chromium tests and production builds.
 
-One mobile check caught a bug in the [order book demo](src/components/projects/order-book.tsx). If you tapped a price and then placed a simulated trade, the quote could hide the result. A [Playwright test](tests/portfolio.spec.ts#L144-L163) now taps a price, hits **Buy 100** and checks that the average fill price appears.
+I picked the notebook layout so the first thing people could do was try a small piece of my work. The drawing on the front page and the article use the same [pattern alignment component](src/components/writeups/dft/alignment.tsx).
 
-## Local development
+## Start locally
 
-Use Node.js 24 and npm. From the project directory, run
+Use Node.js 24 and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). No database, account or API key is required.
+Open [localhost:3000](http://localhost:3000). The site uses Next.js, TypeScript and Tailwind CSS. Framer Motion moves the pattern and Three.js projects the Fourier spectrum onto SVG. Fonts, photos, screenshots and the calculations all live in the project.
 
-## Checks
+## Write a new article
+
+```sh
+npm run writeup -- "A faster backtest"
+```
+
+This creates `content/writeups/a-faster-backtest.md` as a draft. You can also create a Markdown file directly from your phone in [content/writeups](content/writeups/). Use lowercase filenames with hyphens. The filename becomes the URL.
+
+```md
+---
+title: A faster backtest
+date: 2026-12
+description: What changed when I stopped copying prices on each tick.
+published: false
+featured: false
+---
+
+## The question
+
+Write the article here.
+```
+
+1. Edit the title, month (`YYYY-MM`) and description. Those are the only required fields.
+2. Write ordinary Markdown. Second-level headings (`##`) generate the contents list. Tables, code fences, inline maths (`$x^2$) and display maths (`$$`) work. Put images in `public/` and reference them with `![Description](/folder/file.webp)`.
+3. Set `published: true` and reload [Write-ups](http://localhost:3000/writeups/). To preview locally before publishing, set it to true in your working copy. A file with `published: false` is excluded from the site, including the sitemap. Drafts committed to a public repository are still visible on GitHub.
+4. Commit and push to `master` to publish. Leaving out `published` also publishes the article, so keep the explicit flag while drafting.
+
+### Feature a published project
+
+Add these fields inside the same YAML header, replacing the existing `featured` line.
+
+```yaml
+project: AlwaysPCN
+featured: true
+site: https://alwayspcn.ankvale.com/
+cover: /alwayspcn/cover.webp
+source: https://github.com/StanleyNeoh/alwayspcn
+tools: [TypeScript, Leaflet, OpenStreetMap]
+```
+
+Projects need a name and at least one public HTTPS link (`site` or `source`). The Projects page uses the article’s description and links back to the full write-up. Set `featured: false` to keep it in Write-ups alone. An optional `cover` points to a screenshot under `public/`. The `tools` list supplies optional keywords. Both indexes sort by month, newest first.
+
+### Interactive examples
+
+Plain articles need no React code. To attach a demo, register a component in [the demo list](src/components/demos/index.tsx), add its key to the [front matter schema](src/lib/writeups/catalog.ts) and set `demo` in the article’s YAML. See [AlwaysPCN](content/writeups/alwayspcn.md) for a pair of screenshots captured in the running planner with the same endpoints and different weights.
+
+For diagrams inside an article, the [Markdown renderer](src/lib/writeups/markdown.tsx) maps named `demo` code fences to React components. The [Fourier write-up](content/writeups/dft-string.md) uses `demo: search` to share a single [calculation](src/components/writeups/dft/search.ts) across the page. This works with the same static build as the rest of the site.
+
+## Where to edit
+
+| Change | File |
+| --- | --- |
+| Name, contact details, work history and navigation | [portfolio.ts](src/lib/portfolio.ts) |
+| Introduction and homepage puzzle | [page.tsx](src/app/page.tsx) and [matching-note.tsx](src/components/home/matching-note.tsx) |
+| Education | [education.tsx](src/app/experience/education.tsx) |
+| Projects and articles | [Markdown files](content/writeups/) |
+| Type, colours and light/dark themes | [globals.css](src/app/globals.css) |
+| Portrait and link preview | [Portrait](src/app/stanley-neoh.webp) and [social image](src/app/opengraph-image.png) |
+| Downloadable résumé | [Public PDF](public/Stanley_Neoh_Resume.pdf) |
+
+The résumé is a public copy with the academic results removed. It contains my phone number and predates the incoming Citadel Securities role.
+
+## Checks and deployment
 
 ```sh
 npm run lint
 npm run typecheck
 npx playwright install chromium --only-shell
 npm test
+CI=true PAGES_URL=https://stanleyneoh.github.io npm test
 ```
 
-The Playwright suite builds the site and runs it on port 3100. It covers the résumé, navigation, figures, theme, project interactions, narrow screens, reduced motion, the software renderer and the static page. Stop any existing production server on port 3100 to test a fresh build.
+Playwright builds the site and serves it on port 3100. The two test runs exercise a Next.js server and the GitHub Pages export. They cover mobile layouts, keyboard and touch controls, theme persistence, project links, every published article and the FFT against a direct search.
 
-## Publishing
+In [Settings → Pages](https://github.com/StanleyNeoh/StanleyNeoh.github.io/settings/pages), choose **GitHub Actions** as the source. Each push to `master` runs the [Pages workflow](.github/workflows/pages.yml), which builds, tests and deploys `out/`. This makes the portfolio’s `index.html` the root document and keeps the README on GitHub.
 
-### GitHub Pages
-
-The portfolio URL is [stanleyneoh.github.io](https://stanleyneoh.github.io/). In [Settings → Pages](https://github.com/StanleyNeoh/StanleyNeoh.github.io/settings/pages), set **Build and deployment → Source** to **GitHub Actions**.
-
-Each push to `master` runs the [Pages workflow](.github/workflows/pages.yml). It reads the site URL from GitHub, builds the static site, runs the browser tests against that export and publishes `out/` if the checks pass. You can also run it manually from [Actions](https://github.com/StanleyNeoh/StanleyNeoh.github.io/actions/workflows/pages.yml).
-
-To reproduce the Pages build and tests locally after installing Chromium, run
-
-```sh
-PAGES_URL=https://stanleyneoh.github.io npm test
-```
-
-Use the same `PAGES_URL` with `npm run build` to generate just the static files. The URL sets the path for assets, the résumé, the canonical link and social previews. If you connect a custom domain, the next workflow run picks it up from GitHub.
-
-### Next.js server
-
-Leave `PAGES_URL` unset for a server deployment. Set `SITE_URL` to the full public origin, including `https://`, before building. On Vercel, the project production URL is used automatically when available.
-
-```sh
-npm run build
-npm start
-```
-
-### Résumé and print
-
-The [linked résumé](public/Stanley_Neoh_Resume.pdf) is the original PDF. It contains a phone number and predates the incoming Citadel Securities role. Replace it with a public copy if needed.
-
-The browser’s **Print** or **Save as PDF** command produces a separate portfolio with the 2027 role, every experience entry and all five projects. The [print styles](src/app/print.css) support A4 and US Letter.
-
-## Editing the site
-
-- [Profile, links, employment and project descriptions](src/lib/portfolio.ts) contain the main portfolio data. The [introduction](src/components/hero.tsx), [education](src/components/education.tsx) and [metadata](src/app/layout.tsx) also contain personal details.
-- The page uses a [384-pixel WebP portrait](src/app/stanley-neoh.webp) so it loads quickly on GitHub Pages. The [original photograph](src/app/stanley-neoh.png) and [social sharing image](src/app/opengraph-image.png) are separate files. Update all three when changing the photograph.
-- [Mathematical figures](src/components/figure/) are generated from point coordinates. The renderer uses a worker when possible, pauses outside the viewport and falls back to a 2D canvas without WebGL. The two `trefoil*.webp` files in `public` show the first frame while it loads.
-- [Project demonstrations](src/components/projects/) use small local examples to illustrate each project. The order book uses simulated orders. Each project links to its full implementation on GitHub.
-
-The small organization marks in [public/marks](public/marks/) come from the websites of [Citadel Securities](https://www.citadelsecurities.com/), [WorldQuant](https://www.worldquant.com/), [TikTok](https://www.tiktok.com/), [SemiAnalysis](https://semianalysis.com/), [GIC](https://www.gic.com.sg/), [Koru Partners](https://www.korupartners.com/), [NUS Computing](https://www.comp.nus.edu.sg/) and the [University of Waterloo](https://uwaterloo.ca/).
+To build the static files alone, run `PAGES_URL=https://stanleyneoh.github.io npm run build`. Include the repository path in `PAGES_URL` when hosting under a subdirectory. For a Next.js server, leave `PAGES_URL` unset, set `SITE_URL` to the public origin and run `npm run build` followed by `npm start`.

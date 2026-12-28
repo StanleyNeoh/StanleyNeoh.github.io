@@ -1,0 +1,16 @@
+.fft-butterfly { width: 100%; color: var(--accent); }
+.butterfly-plot { max-width: 580px; margin: 24px auto 0; }
+.butterfly-plot input {
+  position: absolute;
+  writing-mode: vertical-lr;
+  height: calc(88.64% + 16px);
+  width: 42px;
+  left: 4.62%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.butterfly-plot:has(:focus-visible) .fft-input { stroke-width: 3px; }
+.butterfly-explorer .lab-head span { color: var(--subtle); font-size: 14px; }

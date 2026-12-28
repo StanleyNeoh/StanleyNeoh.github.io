@@ -1,0 +1,123 @@
+.demo {
+  --bid: #77e6c9;
+  --ask: #ff9589;
+  --muted-ink: #acb6c9;
+  --gridline: #30394a;
+  --gutter: clamp(20px, 2.25vw, 34px);
+  background: #111721;
+  color: #f7f9fe;
+  padding: 0 var(--gutter) 25px;
+  border-radius: 16px;
+  border: 1px solid #232e41;
+  overflow: hidden;
+  min-width: 0;
+  min-height: clamp(392px, 31vw, 464px);
+}
+[data-theme="dark"] .demo { border-color: #313c50; }
+.demo :focus-visible { outline-color: #8cacff; outline-offset: 3px; }
+.demo-heading { height: 63px; border-bottom: 1px solid var(--gridline); }
+.demo-heading h2 { font-size: 17px; font-weight: 520; letter-spacing: -0.023em; }
+.demo-badge {
+  font-size: 10.5px;
+  color: var(--muted-ink);
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+.demo-reset { margin-right: -7px; width: 34px; height: 34px; color: #c3ccdf; }
+.demo-reset:hover { background: #252e3e; color: #fff; }
+.demo-visual {
+  flex: 1 0 0;
+  width: 100%;
+  height: 0;
+  min-height: 0;
+  margin: 18px 0 0;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.demo-note {
+  font-size: 13.5px;
+  letter-spacing: -0.01em;
+  color: #c0c9da;
+  text-align: center;
+  margin-block: 17px;
+  line-height: 1.4;
+}
+.demo-actions button {
+  --hue: #afc6fc;
+  font-size: 14px;
+  min-height: 43px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  border-radius: 6px;
+  font-weight: 520;
+  color: var(--hue);
+  background: color-mix(in srgb, var(--hue) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--hue) 24%, transparent);
+  transition: background-color 150ms, border-color 150ms, color 150ms, transform 150ms;
+}
+.demo-actions button:hover:enabled { background: color-mix(in srgb, var(--hue) 17%, transparent); }
+.demo-actions button[aria-pressed="true"], .demo-actions button[aria-pressed="true"]:hover {
+  color: #0c1b2c;
+  background: var(--hue);
+}
+.demo-actions button:active:enabled { transform: scale(0.98); }
+.demo-actions button:disabled { opacity: 0.56; }
+.demo-actions .bid { --hue: var(--bid); }
+.demo-actions .ask { --hue: var(--ask); }
+.quote-row { margin-block: 20px 8px; }
+.quote-row dt { font-size: 12px; color: var(--muted-ink); }
+.quote-row dd { font-size: clamp(19px, 1.7vw, 26px); margin-top: 4px; letter-spacing: -0.046em; }
+.depth-plot { position: relative; flex: 1; min-height: 135px; }
+.depth-plot svg { position: absolute; inset: 0; height: calc(100% - 20px); width: 100%; }
+.depth-picker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - 20px);
+  opacity: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.depth-plot:has(:focus-visible) { outline: 2px solid #8cacff; outline-offset: 3px; }
+.demo-note .font-mono { font-size: 0.95em; }
+.depth-axis { position: absolute; bottom: 0; width: 100%; font-size: 11.5px; color: var(--muted-ink); }
+.particle-box { cursor: crosshair; touch-action: manipulation; }
+.sequence-rows {
+  color: #8999b4;
+  font-size: clamp(13px, 1.1vw, 16px);
+  padding-block: 2px;
+}
+.sequence-row span { flex: 1; text-align: center; }
+.sequence-row .matched { color: #8df2d7; background: #163337; }
+
+@media (max-width: 1000px) {
+  .demo { --gutter: 18px; min-height: 368px; padding-bottom: 19px; }
+  .demo-heading { height: 54px; }
+  .demo-heading h2 { font-size: 15px; }
+  .demo-badge { font-size: 9.5px; }
+  .quote-row { margin-block: 14px 6px; }
+  .demo-actions button { font-size: 13px; gap: 5px; }
+  .demo-note { font-size: 13px; margin-block: 14px; }
+}
+@media (max-width: 740px) {
+  .demo { min-height: clamp(342px, 79vw, 405px); border-radius: 12px; }
+  .sequence-rows { font-size: clamp(11px, 3.2vw, 15px); }
+}
+@media (max-width: 420px) {
+  .demo { --gutter: 15px; }
+  .demo-heading h2 { font-size: 14px; }
+  .demo-badge { font-size: 9px; }
+  .demo-note { font-size: 12px; }
+  .demo-actions button { font-size: 12.5px; }
+  .demo-heading > div { gap: 6px; }
+  .quote-row dt, .depth-axis { font-size: 11px; }
+}
+@media (max-width: 375px) {
+  .demo { --gutter: 12px; }
+  .demo-actions button { font-size: 11.5px; }
+  .demo-heading h2 { font-size: 13px; }
+  .demo-badge { letter-spacing: 0; }
+}

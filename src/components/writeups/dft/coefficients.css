@@ -1,0 +1,21 @@
+.coefficient-grid { margin-top: 18px; gap: 4px; }
+.coefficient-grid > * { align-items: center; text-align: center; padding-block: 7px; gap: 5px; }
+.coefficient-grid .grid-key { text-align: left; margin-right: 8px; color: var(--subtle); font-size: 13px; }
+.coefficient-grid button { flex: 1; min-width: 0; font-size: 14px; color: var(--foreground); border-radius: 5px; }
+.coefficient-grid button:hover { background: var(--muted); }
+.coefficient-grid button[aria-pressed=true] { background: var(--marker); color: var(--marked-ink); }
+.coefficient-grid button span:first-child { font-size: 12px; opacity: .8; }
+.coefficient-grid button span:last-child { font-weight: 550; }
+.coefficient-grid button span[data-wrong] { color: var(--wrong); }
+.coefficient-grid button span { text-overflow: ellipsis; white-space: nowrap; min-width: 0; overflow: hidden; }
+.lab-controls button:disabled { opacity: .55; cursor: default; }
+.padding-track { position: relative; height: 34px; background: var(--edge); margin: 30px 0 18px; }
+.padding-track > * { position: absolute; inset-block: 0; }
+.padding-track .coefficients { background: color-mix(in srgb, var(--accent) 62%, var(--background)); }
+.padding-track .wrapped { background: repeating-linear-gradient(135deg, var(--wrong-bg) 0 4px, var(--wrong) 4px 5px); }
+.padding-track .cutoff { background: var(--foreground); width: 2px; inset-block: -7px; }
+@media (max-width: 500px) {
+  .coefficient-grid { gap: 2px; }
+  .coefficient-grid .grid-key { font-size: 12px; margin-right: 3px; }
+  .coefficient-grid button { font-size: 12px; }
+}

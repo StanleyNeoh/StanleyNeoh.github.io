@@ -1,24 +1,26 @@
-import { Header } from "@/components/header";
-import { Hero } from "@/components/hero";
-import { ExperienceSection } from "@/components/experience";
-import { Projects } from "@/components/projects/projects";
-import { Education } from "@/components/education";
-import { Contact } from "@/components/contact";
+import Image from "next/image";
+import { MatchingNote } from "@/components/home/matching-note";
+import { getWriteups } from "@/lib/writeups/catalog";
+import { profile } from "@/lib/portfolio";
+import portrait from "./stanley-neoh.webp";
+import "./home.css";
 
 export default function Home() {
+  const hasSearch = getWriteups().some(({ info }) => info.slug === "dft-string");
   return (
     <>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <Header />
-      <main id="main">
-        <Hero />
-        <ExperienceSection />
-        <Projects />
-        <Education />
-        <Contact />
-      </main>
+      <div className="identity flex items-center">
+        <Image className="portrait" src={portrait} alt={profile.name} width={88} height={88} unoptimized preload />
+        <div>
+          <h1>{profile.name}</h1>
+          <p>Quant developer · Singapore</p>
+        </div>
+      </div>
+      <p className="bio">
+        At WorldQuant, I researched trading signals in financial text. In 2027 I’ll join the
+        D1 Asia team at Citadel Securities to work on high-frequency trading in C++.
+      </p>
+      {hasSearch && <MatchingNote />}
     </>
   );
 }

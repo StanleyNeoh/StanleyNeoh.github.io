@@ -1,0 +1,39 @@
+.spectrum {
+  background: #111721;
+  color-scheme: dark;
+  color: #eef3fc;
+  margin-block: 28px;
+  padding: 18px clamp(16px, 3vw, 30px) 22px;
+  border: 1px solid #2d3749;
+  border-radius: 10px;
+  font-size: 14px;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+.spectrum :focus-visible { outline-color: #9ebaff; outline-offset: 3px; }
+.spectrum-control { gap: 18px; font-variant-numeric: tabular-nums; }
+.spectrum-control h3 { font-size: 16px; font-weight: 525; letter-spacing: -.015em; margin-right: auto; }
+.spectrum-control button { color: #b7c4d8; margin-right: -10px; }
+.spectrum-control button:hover { color: white; }
+.spectrum-plot { width: min(100%, 520px); margin: 0 auto; cursor: grab; touch-action: none; user-select: none; }
+.spectrum-plot:active { cursor: grabbing; }
+.spectrum-plot text { font: 17px var(--font-mono); }
+.spectrum-plot g[data-root] { color: #87adff; cursor: pointer; }
+.spectrum-plot g[data-root]:hover { color: white; }
+.spectrum-plot g[data-root].selected { color: #79ead2; }
+.spectrum-control label { min-width: 7ch; }
+.spectrum-control input { flex: 1; min-width: 0; height: 38px; accent-color: #7ae8cc; cursor: pointer; }
+.spectrum-control input + span { min-width: 11ch; max-width: 50%; text-align: right; color: #79ead2; }
+.spectrum-values { gap: 4px 12px; margin: 10px 0 15px; padding-block: 12px; border-block: 1px solid #354054; }
+.spectrum figcaption { color: #b7c4d8; font-size: 13px; text-wrap: pretty; }
+@media (max-width: 540px) {
+  .spectrum { font-size: 12px; padding-block: 12px 16px; }
+  .spectrum-control { gap: 8px; }
+  .spectrum-values { flex-direction: column; }
+  .spectrum-plot text { font-size: 20px; }
+}
+@media print {
+  .spectrum { break-inside: avoid; print-color-adjust: exact; max-width: 128mm; margin: 3mm auto; padding: 4mm; }
+  .spectrum-plot { width: 84mm; }
+  .spectrum-control button, .spectrum-control input, .spectrum figcaption { display: none; }
+}

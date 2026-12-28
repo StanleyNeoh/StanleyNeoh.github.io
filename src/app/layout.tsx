@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
+import "@fontsource-variable/source-serif-4/standard.css";
+import "@fontsource-variable/source-serif-4/standard-italic.css";
 import "./globals.css";
 import "./print.css";
+import { Footer } from "@/components/footer";
+import { Header } from "@/components/header";
 import { profile } from "@/lib/portfolio";
-import { publicPath } from "@/lib/public-path";
+import { canonicalUrl, siteUrl } from "@/lib/site-url";
 
 const title = "Stanley Neoh — Quant Developer & Researcher";
 const description =
-  "Stanley Neoh’s portfolio of quantitative research and C++ engineering. Joining Citadel Securities’ D1 Asia team in 2027. Previously at WorldQuant.";
-const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-const siteUrl = process.env.SITE_URL || (domain && `https://${domain}`);
-const canonical = siteUrl ? new URL(publicPath("/"), siteUrl).href : undefined;
+  "Stanley Neoh’s notebook on quantitative research, C++ engineering and interactive mathematics. Joining Citadel Securities’ D1 Asia team in 2027.";
+const canonical = canonicalUrl("/");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl || `http://localhost:${process.env.PORT || "3000"}`),
@@ -20,25 +22,27 @@ export const metadata: Metadata = {
   description,
   authors: [{ name: profile.fullName }],
   openGraph: {
-    title,
-    description,
-    url: canonical,
-    type: "profile",
-    firstName: "Stanley",
-    lastName: "Neoh",
+    title, description, url: canonical, type: "profile", firstName: "Stanley", lastName: "Neoh",
   },
   twitter: { card: "summary_large_image", title, description },
 };
 
-const readTheme = `try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}`;
+const readTheme = `try{
+  const theme=localStorage.getItem('theme');
+  if(theme==='dark'||(!theme&&matchMedia('(prefers-color-scheme: dark)').matches))
+    document.documentElement.dataset.theme='dark';
+}catch{}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: readTheme }} />
-      </head>
-      <body>{children}</body>
+      <head><script dangerouslySetInnerHTML={{ __html: readTheme }} /></head>
+      <body>
+        <a className="skip-link" href="#main">Skip to content</a>
+        <Header />
+        <main id="main" className="shell">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }

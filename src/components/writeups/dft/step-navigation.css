@@ -1,0 +1,74 @@
+.step-nav {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 15;
+  background: var(--background);
+  border-bottom: 1px solid var(--edge);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.step-nav .text-link { min-height: 46px; font-size: 14px; white-space: nowrap; }
+.step-nav details { min-width: 0; }
+.step-nav summary { cursor: pointer; list-style: none; max-width: 100%; }
+.step-nav summary::-webkit-details-marker { display: none; }
+.step-nav summary .font-mono { color: var(--subtle); margin-right: 4px; font-size: 12px; }
+.step-nav summary span:last-of-type { overflow: hidden; text-overflow: ellipsis; }
+.step-nav details[open] svg { transform: rotate(180deg); }
+.step-links {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  max-height: calc(100dvh - var(--nav-height) - 74px);
+  overflow-y: auto;
+  width: min(345px, 100%);
+  background: var(--background);
+  box-shadow: 0 12px 25px #10131b12;
+  border: 1px solid var(--edge);
+  padding: 10px 16px;
+  border-radius: 0 0 9px 9px;
+}
+.step-links a { display: block; font-size: 14px; padding: 9px 0; color: var(--secondary); }
+.step-links a:hover, .step-links a[aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.article-page:has(.step-nav) :is(.article-copy > h2, #demo, :focus-visible) { scroll-margin-top: 50px; }
+.edit-dialog {
+  width: min(440px, 100% - 32px);
+  margin: auto;
+  padding: 18px 22px 20px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 14px;
+}
+.edit-dialog::backdrop { background: #0a101967; }
+.edit-dialog h2 { font: 500 27px var(--font-serif); letter-spacing: -.04em; }
+.edit-dialog p { color: var(--secondary); margin-top: 9px; }
+.edit-dialog label { color: var(--subtle); display: block; margin-top: 15px; }
+.edit-dialog textarea {
+  display: block;
+  font: 16px/1.4 var(--font-mono);
+  background: var(--panel);
+  color: var(--foreground);
+  resize: vertical;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 10px;
+  margin-top: 5px;
+}
+.edit-dialog [role="status"] { color: var(--wrong); margin-block: 14px; }
+.apply-inputs { background: var(--accent); color: var(--background); padding: 10px 20px; border-radius: 6px; }
+.apply-inputs:disabled { opacity: .5; }
+@media (max-width: 580px) {
+  .step-nav .text-link { font-size: 13px; }
+  .step-nav { margin-bottom: 18px; }
+}
+@media (max-height: 460px) {
+  /* Keep just the article controls in view on a phone in landscape. */
+  html:has(.step-nav) { scroll-padding-top: 14px; }
+  body:has(.step-nav) .site-header { position: static; }
+  .step-nav { top: 0; }
+  .step-links { max-height: calc(100dvh - 68px); }
+}
+@media (scripting: none) { .step-nav > button { display: none; } }
+@media print { .step-nav { display: none; } }

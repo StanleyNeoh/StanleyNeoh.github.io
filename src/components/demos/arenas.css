@@ -1,0 +1,20 @@
+.arenas { background: #111721; color: #f7f9fe; border-radius: 16px; overflow: hidden; }
+.arena-image { width: 100%; aspect-ratio: 16 / 9; cursor: grab; touch-action: pan-y pinch-zoom; }
+.arena-image:active { cursor: grabbing; }
+.arena-controls { padding: 12px 16px 12px 24px; gap: 6px; }
+.arena-name { flex: 1; gap: 20px; letter-spacing: -.02em; font-size: 17px; font-weight: 500; }
+.arena-name span { font-size: 13px; letter-spacing: normal; color: #acb6c9; }
+.arena-controls button { border: 1px solid #3e485b; transition: background .18s; border-radius: 50%; }
+.arena-controls button:hover { background: #2d3a50; }
+.arena-controls button:focus-visible { outline-color: white; outline-offset: 2px; }
+@media (max-width: 900px) {
+  .arena-controls { padding: 9px 11px 9px 16px; }
+  .arena-name { gap: 12px; font-size: 15px; }
+  .arena-name span { font-size: 12px; }
+}
+@media (max-width: 370px) {
+  .arena-name { flex-direction: column; align-items: flex-start; gap: 0; font-size: 14px; }
+  .arena-name span { font-size: 11px; }
+}
+@media (scripting: none) { .arena-controls button { display: none; } }
+@media print { .arenas { display: none; } }

@@ -5,50 +5,35 @@ import { Check, Copy } from "lucide-react";
 import { profile } from "@/lib/portfolio";
 
 export function Email() {
-  const link = useRef<HTMLAnchorElement>(null);
   const [message, setMessage] = useState("");
   const timeout = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timeout.current), []);
 
   async function copyEmail() {
+    clearTimeout(timeout.current);
     try {
       await navigator.clipboard.writeText(profile.email);
       setMessage("Copied");
+      timeout.current = setTimeout(() => setMessage(""), 2300);
     } catch {
-      const selection = window.getSelection();
-      if (selection && link.current) {
-        const range = document.createRange();
-        range.selectNodeContents(link.current);
-        selection.removeAllRanges();
-        selection.addRange(range);
-        setMessage("Email selected");
-      } else {
-        setMessage("Copy manually");
-      }
+      // A long press can copy this address even if clipboard access was denied.
+      setMessage(profile.email);
     }
-    clearTimeout(timeout.current);
-    timeout.current = setTimeout(() => setMessage(""), 2300);
   }
 
   return (
-    <div className="contact-email flex items-center">
-      <a ref={link} href={`mailto:${profile.email}`}>
-        {profile.email}
+    <div className="contact-email flex items-center relative">
+      <a href={`mailto:${profile.email}`} aria-label={`Email Stanley at ${profile.email}`}>
+        <span className="full-email">{profile.email}</span>
+        <span className="short-email">Email</span>
       </a>
-      <div className="relative">
-        <button
-          type="button"
-          className="icon-button copy-email"
-          onClick={copyEmail}
-          aria-label="Copy email address"
-          title="Copy email address"
-        >
-          {message === "Copied" ? <Check size={20} /> : <Copy size={19} strokeWidth={1.7} />}
-        </button>
-        <span role="status" className="copy-status absolute font-mono">
-          {message}
-        </span>
-      </div>
+      <button
+        type="button" className="icon-button copy-email"
+        onClick={copyEmail} aria-label="Copy email address" title="Copy email address"
+      >
+        {message === "Copied" ? <Check size={16} /> : <Copy size={15} strokeWidth={1.7} />}
+      </button>
+      <span role="status" className="copy-status absolute font-mono">{message}</span>
     </div>
   );
 }
