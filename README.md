@@ -1,6 +1,14 @@
-# Stanley Neoh
+# Stanley Neoh’s portfolio
 
-Personal portfolio built with the Next.js App Router, TypeScript, Tailwind CSS, Framer Motion and Three.js. The page is prerendered. The interactive figures and project examples run in the visitor’s browser.
+This portfolio showcases my work in quantitative research and C++ engineering. I used the Next.js App Router, TypeScript, Tailwind CSS, Framer Motion and Three.js. The page is prerendered, with three interactive mathematical figures and five project demos that run in the browser.
+
+## How I built it from my phone
+
+I built this portfolio from my phone by connecting to **T3 Code** running on my virtual private server (VPS). I guided **GPT-6.3 Astra** through chat while it edited the project files, ran the Next.js development server and tested the site on the VPS.
+
+I started by sharing my résumé, a headshot and a short design brief. I picked the stack and asked for something “quanty and techy” that would still look professional. As the site took shape, I asked Astra for screenshots of each section so I could review both desktop and mobile layouts on my phone.
+
+One mobile check caught a bug in the [order book demo](src/components/projects/order-book.tsx). If you tapped a price and then placed a simulated trade, the quote could hide the result. A [Playwright test](tests/portfolio.spec.ts#L144-L163) now taps a price, hits **Buy 100** and checks that the average fill price appears.
 
 ## Local development
 
