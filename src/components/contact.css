@@ -1,0 +1,59 @@
+#contact { padding-bottom: 0; }
+.contact-body {
+  grid-template-columns: 50% 48%;
+  padding-bottom: clamp(64px, 6vw, 105px);
+}
+.contact-body .section-head { margin-bottom: 24px; }
+.contact-email { gap: 13px; }
+.contact-email a {
+  font-size: clamp(24px, 2.94vw, 44px);
+  font-weight: 460;
+  line-height: 1.25;
+  color: var(--accent);
+  letter-spacing: -0.046em;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: transparent;
+  text-underline-offset: 7px;
+  transition: text-decoration-color 200ms;
+}
+.contact-email a:hover { text-decoration-color: var(--accent); }
+.copy-email { color: var(--secondary); }
+.copy-status {
+  inset: auto 50% calc(100% + 4px) auto;
+  transform: translateX(50%);
+  white-space: nowrap;
+  background: var(--button);
+  color: var(--button-text);
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 5px;
+}
+.copy-status:empty { padding: 0; }
+.contact-links { margin-top: 26px; gap: clamp(22px, 2.4vw, 36px); }
+.contact-links a { color: var(--foreground); font-size: 15px; }
+.contact-links a:hover { color: var(--accent); }
+.skyline { width: 100%; height: auto; color: var(--accent); }
+footer { border-top: 1px solid var(--edge); padding-block: 31px; }
+.credit { gap: 25px; font-size: 13px; color: var(--subtle); letter-spacing: -0.01em; }
+.credit .monogram { width: 39px; color: var(--foreground); }
+
+@media (max-width: 1000px) {
+  .contact-email { gap: 8px; }
+  .contact-links { gap: 18px; }
+  .contact-links a { gap: 6px; font-size: 14px; }
+}
+@media (max-width: 740px) {
+  .contact-body { grid-template-columns: minmax(0, 1fr); padding-bottom: 36px; gap: 32px; }
+  .contact-email a { font-size: clamp(21px, 6.53vw, 38px); }
+  .copy-status { right: 0; transform: none; }
+  .contact-links { margin-top: 16px; gap: 23px; }
+  .credit { font-size: 12px; gap: 12px; }
+  .credit .monogram { width: 32px; }
+  footer { padding-block: 21px; }
+}
+@media (max-width: 365px) {
+  .contact-links { gap: 15px; }
+  .contact-links a { font-size: 13px; }
+  .credit .monogram { display: none; }
+}

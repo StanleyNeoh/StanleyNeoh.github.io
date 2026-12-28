@@ -1,0 +1,79 @@
+/* Print the same content in full regardless of theme, tab or accordion state. */
+@media print {
+  @page { margin: 13mm; }
+  :root, :root[data-theme] {
+    color-scheme: light;
+    --background: white;
+    --foreground: #11141a;
+    --secondary: #353b44;
+    --subtle: #515966;
+    --accent: #1744cf;
+    --edge: #cbd1db;
+  }
+  * { transition: none !important; }
+  .shell { width: 100%; }
+  .site-header, .skip-link, .hero-links, .bio, .figure, #experience .work-toggle, .company-mark,
+  .section-head .text-link, .project-picker, .demo, .project-tools, .schools details,
+  .copy-email, .copy-status, .contact-links a:last-child, footer { display: none; }
+
+  #home { display: block; padding: 0 0 5mm; }
+  .hero .intro {
+    position: static;
+    z-index: auto;
+    display: grid;
+    grid-template-columns: 20mm 1fr auto;
+    align-items: center;
+  }
+  .hero .identity { display: contents; }
+  .hero .portrait { height: 16mm; grid-area: 1 / 1 / 3 / 2; }
+  .hero h1 { font-size: 26pt; grid-area: 1 / 2; }
+  .hero .role { font-size: 13pt; grid-area: 2 / 2; margin-top: 0; }
+  .hero .location { grid-area: 1 / 3; font-size: 10pt; justify-self: end; }
+  .location .font-mono, .location-divider { display: none; }
+  .print-email { display: block; grid-area: 2 / 3; font-size: 10pt; color: var(--accent); }
+
+  main .section { border: none; padding: 0; }
+  main .section .section-head { margin-bottom: 3mm; }
+  main .section-title { font-size: 17pt; }
+  main .section-title .index { font-size: 9pt; margin-right: 3mm; }
+  .experience-row, [role="tabpanel"], .schools article, #contact { break-inside: avoid; }
+  #experience .work-trigger {
+    display: flex;
+    gap: 4mm;
+    padding: 3.4mm 0 1.5mm;
+    align-items: baseline;
+  }
+  #experience .company-name { font-size: 12pt; }
+  #experience .position { font-size: 9.5pt; padding: 0; }
+  #experience .work-period { font-size: 8.5pt; margin: 0 0 0 auto; }
+  #experience .work-details { visibility: visible; height: auto !important; opacity: 1 !important; }
+  #experience .role-details { font-size: 10pt; line-height: 1.42; margin: 0; padding-bottom: 3mm; }
+  #experience .role-details p + p { margin-top: 1.1mm; }
+  #experience .role-heading { margin-bottom: 0.9mm; align-items: baseline; gap: 3mm; }
+  #experience .role-heading h4 { font-size: 10pt; }
+  #experience .role-heading .font-mono { font-size: 8.5pt; }
+
+  #projects { break-before: page; }
+  #projects [role="tabpanel"] { display: block; border-top: 1px solid var(--edge); }
+  #projects .project-layout { display: block; transform: none !important; opacity: 1 !important; padding-block: 4.3mm; }
+  #projects .project-info { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  #projects .project-date { font-size: 8.5pt; }
+  #projects .static-label { display: inline; }
+  #projects h3 { grid-row: 2; font-size: 12pt; margin: 0.8mm 0 1.2mm; }
+  #projects .project-info p { grid-area: 3 / 1 / auto / -1; font-size: 10pt; line-height: 1.42; }
+  #projects .project-source { grid-area: 1 / 2 / 3 / 3; padding: 0; height: auto; font-size: 9pt; color: var(--accent); border: none; }
+  #projects .project-source svg { height: 10pt; width: 10pt; }
+
+  #education, #contact { margin-top: 7mm; }
+  #education .schools { grid-template-columns: 1fr 1fr; gap: 7mm; }
+  #education .schools article { display: block; grid-row: auto; margin: 0; padding-top: 3mm; }
+  #education .school { gap: 2.4mm; margin-bottom: 2mm; }
+  #education .school-mark { height: 9mm; width: 9mm; border-radius: 2mm; }
+  #education .school h3 { font-size: 11pt; margin-bottom: 0.7mm; }
+  #education .school p { font-size: 8.5pt; }
+  #education .schools article > p { font-size: 9.5pt; line-height: 1.4; }
+  #contact .contact-body { grid-template-columns: 1fr 54mm; padding: 0; }
+  #contact .contact-email a { font-size: 13pt; }
+  #contact .contact-links { margin-top: 1.5mm; gap: 5mm; }
+  #contact .contact-links a { font-size: 10pt; min-height: auto; }
+}
