@@ -1,0 +1,18 @@
+# Dependencies and builds
+/node_modules
+/.next/
+/out/
+/cache/
+/exports/
+/coverage/
+/playwright-report/
+/test-results/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local configuration
+.env*
+!.env.example
+.vercel/
+.DS_Store
+*.log
