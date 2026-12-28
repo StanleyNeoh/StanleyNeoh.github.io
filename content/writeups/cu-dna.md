@@ -1,7 +1,7 @@
 ---
 project: Cu-Dna
 title: Counting matches on a GPU
-date: 2024-10
+month: 2024-10
 description: A CUDA benchmarking project about parallel string matching. This small illustration uses synthetic strings to show the difference between counting matches and counting highlighted characters.
 source: https://github.com/StanleyNeoh/cu-dna
 tools: [CUDA, C++, Benchmarking]

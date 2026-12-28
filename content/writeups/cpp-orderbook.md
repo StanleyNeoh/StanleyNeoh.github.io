@@ -1,7 +1,7 @@
 ---
 project: C++ Order Book
 title: What happens when you buy 100 units?
-date: 2025-03
+month: 2025-03
 description: One order can trade at several prices. Follow a fill through a limit order book, then look at what has to stay ordered when clients send requests concurrently.
 source: https://github.com/StanleyNeoh/cpp-orderbook
 tools: [C++, Concurrency, Order matching]

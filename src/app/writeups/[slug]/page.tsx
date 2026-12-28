@@ -37,7 +37,7 @@ export default async function Article({ params }: PageProps<"/writeups/[slug]">)
         <div className="article-byline flex items-center">
           <Link href="/writeups/" className="text-link"><ArrowLeft size={16} /> Write-ups</Link>
           <span>{info.project ?? profile.name}</span>
-          <time dateTime={info.date}>{info.dateLabel}</time>
+          <time dateTime={info.month}>{info.monthLabel}</time>
         </div>
         <h1>{info.title}</h1>
         <p>{info.description}</p>

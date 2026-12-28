@@ -1,7 +1,7 @@
 ---
 project: Drawbridge
 title: Keeping a note tied to its source
-date: 2026-12
+month: 2026-12
 description: I built a desktop app that links notes and conversations to passages in PDFs, Markdown files and images. You can follow a question back to the exact place that prompted it.
 source: https://github.com/StanleyNeoh/drawbridge
 tools: [Electron, React, TypeScript]

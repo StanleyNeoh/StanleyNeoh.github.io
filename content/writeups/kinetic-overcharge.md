@@ -2,7 +2,7 @@
 project: Kinetic Overcharge
 cover: /kinetic-overcharge/cover.webp
 title: Designing a chase in three dimensions
-date: 2026-12
+month: 2026-12
 description: I’m developing a first-person flight game for up to eight players. Dive to gain speed, skim a wall, then flare your wings and watch the player behind you fly past.
 source: https://github.com/StanleyNeoh/kinetic-overcharge
 tools: [Godot 4, GDScript, Multiplayer]

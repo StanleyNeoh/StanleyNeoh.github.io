@@ -6,13 +6,14 @@ import { parse } from "yaml";
 import { z } from "zod";
 
 const directory = join(process.cwd(), "content", "writeups");
-const month = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" });
+const monthFormatter = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" });
 const httpsUrl = z.url({ protocol: /^https$/ });
 
 const frontMatter = z.strictObject({
   title: z.string().trim().min(1),
   description: z.string().trim().min(1),
-  date: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Expected YYYY-MM"),
+  // Jekyll reserves "date" for a complete date. These articles only specify a month.
+  month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Expected YYYY-MM"),
   project: z.string().trim().min(1).optional(),
   source: httpsUrl.optional(),
   site: httpsUrl.optional(),
@@ -44,7 +45,7 @@ function readPost(file: string) {
       ...meta,
       slug,
       path: `/writeups/${slug}/` as const,
-      dateLabel: month.format(new Date(`${meta.date}-01T00:00:00Z`)),
+      monthLabel: monthFormatter.format(new Date(`${meta.month}-01T00:00:00Z`)),
     },
     body: parts[2].trim(),
   };
@@ -58,5 +59,5 @@ export const getWriteups = cache(() =>
     .filter((file) => file.endsWith(".md"))
     .map(readPost)
     .filter(({ info }) => info.published)
-    .sort((a, b) => b.info.date.localeCompare(a.info.date) || a.info.slug.localeCompare(b.info.slug)),
+    .sort((a, b) => b.info.month.localeCompare(a.info.month) || a.info.slug.localeCompare(b.info.slug)),
 );

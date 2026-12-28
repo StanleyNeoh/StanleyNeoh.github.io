@@ -2,7 +2,7 @@
 project: AlwaysPCN
 cover: /alwayspcn/cover.webp
 title: How far would you cycle to avoid a road?
-date: 2026-06
+month: 2026-06
 description: A route planner for Singapore cyclists who prefer park connectors. I combined the Park Connector Network with OpenStreetMap roads so a route can cross the gaps between paths.
 site: https://alwayspcn.ankvale.com/
 source: https://github.com/StanleyNeoh/alwayspcn

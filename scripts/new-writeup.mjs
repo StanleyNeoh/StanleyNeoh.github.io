@@ -15,7 +15,7 @@ if (!slug) {
 const path = join("content", "writeups", `${slug}.md`);
 const draft = `---
 title: ${JSON.stringify(title)}
-date: ${new Date().toISOString().slice(0, 7)}
+month: ${new Date().toISOString().slice(0, 7)}
 description: Replace this with a short introduction.
 published: false
 featured: false

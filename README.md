@@ -32,7 +32,7 @@ This creates `content/writeups/a-faster-backtest.md` as a draft. You can also cr
 ```md
 ---
 title: A faster backtest
-date: 2026-12
+month: 2026-12
 description: What changed when I stopped copying prices on each tick.
 published: false
 featured: false
@@ -43,7 +43,7 @@ featured: false
 Write the article here.
 ```
 
-1. Edit the title, month (`YYYY-MM`) and description. Those are the only required fields.
+1. Edit the title, month (`YYYY-MM`) and description. Those are the only required fields. Use `month` for this value because Jekyll expects a complete calendar date in its reserved `date` field.
 2. Write ordinary Markdown. Second-level headings (`##`) generate the contents list. Tables, code fences, inline maths (`$x^2$) and display maths (`$$`) work. Put images in `public/` and reference them with `![Description](/folder/file.webp)`.
 3. Set `published: true` and reload [Write-ups](http://localhost:3000/writeups/). To preview locally before publishing, set it to true in your working copy. A file with `published: false` is excluded from the site, including the sitemap. Drafts committed to a public repository are still visible on GitHub.
 4. Commit and push to `master` to publish. Leaving out `published` also publishes the article, so keep the explicit flag while drafting.
@@ -96,5 +96,7 @@ CI=true PAGES_URL=https://stanleyneoh.github.io npm test
 Playwright builds the site and serves it on port 3100. The two test runs exercise a Next.js server and the GitHub Pages export. They cover mobile layouts, keyboard and touch controls, theme persistence, project links, every published article and the FFT against a direct search.
 
 In [Settings → Pages](https://github.com/StanleyNeoh/StanleyNeoh.github.io/settings/pages), choose **GitHub Actions** as the source. Each push to `master` runs the [Pages workflow](.github/workflows/pages.yml), which builds, tests and deploys `out/`. This makes the portfolio’s `index.html` the root document and keeps the README on GitHub.
+
+If **Build with Jekyll** also runs on a push, check the Pages source. Publishing directly from the branch lets GitHub render the repository’s Markdown instead of serving the Next.js export.
 
 To build the static files alone, run `PAGES_URL=https://stanleyneoh.github.io npm run build`. Include the repository path in `PAGES_URL` when hosting under a subdirectory. For a Next.js server, leave `PAGES_URL` unset, set `SITE_URL` to the public origin and run `npm run build` followed by `npm start`.

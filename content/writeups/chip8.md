@@ -1,7 +1,7 @@
 ---
 project: CHIP-8 Emulator
 title: Drawing the same sprite twice makes it disappear
-date: 2025-11
+month: 2025-11
 description: My CHIP-8 emulator has a 64 × 32 display, a keypad, timers and a disassembler. One drawing instruction is enough to explain why an old sprite can erase itself.
 source: https://github.com/StanleyNeoh/chip8
 tools: [C++, SDL3, Emulation]

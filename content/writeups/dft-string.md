@@ -1,7 +1,7 @@
 ---
 project: DFT String
 title: Wildcard matching with the FFT
-date: 2025-07
+month: 2025-07
 description: Look for A?A in ABRACADABRA. Each question mark stands for one character. The two matches, ACA and ADA, share a letter. How can polynomial multiplication find them both?
 source: https://github.com/StanleyNeoh/StanleyNeoh.github.io/tree/master/src/components/writeups/dft
 tools: [TypeScript, Fourier transforms, Three.js]

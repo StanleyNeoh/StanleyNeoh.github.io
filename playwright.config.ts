@@ -13,7 +13,7 @@ export default defineConfig({
   reporter: "list",
   use: { baseURL, browserName: "chromium", reducedMotion: "reduce", trace: "retain-on-failure" },
   webServer: {
-    command: `npm run build && ${serve}`,
+    command: pagesUrl && process.env.PLAYWRIGHT_PREBUILT === "1" ? serve : `npm run build && ${serve}`,
     url: baseURL,
     reuseExistingServer: !process.env.CI && !pagesUrl,
     stdout: "pipe",

@@ -18,7 +18,7 @@ export default function WriteupIndex() {
             <Link href={info.path} prefetch={false} className="post-row grid items-center">
               <div className="post-meta flex items-center">
                 {info.project && <span>{info.project}</span>}
-                <time dateTime={info.date}>{info.dateLabel}</time>
+                <time dateTime={info.month}>{info.monthLabel}</time>
               </div>
               <h2>{info.title}</h2>
               <ArrowRight size={18} strokeWidth={1.6} />

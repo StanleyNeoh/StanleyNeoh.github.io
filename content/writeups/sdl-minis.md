@@ -1,7 +1,7 @@
 ---
 project: SDL Mini Projects
 title: Which particles could actually collide?
-date: 2026-05
+month: 2026-05
 description: A collection of C++ experiments in graphics, networking and simulation. In ParticleBox, a quadtree narrows down which pairs of particles need a closer look.
 source: https://github.com/StanleyNeoh/sdl-minis
 tools: [C++17, SDL, OpenMP]

@@ -11,6 +11,20 @@ const published = posts.filter((post) => post.published !== false);
 const projects = published.filter((post) => post.featured);
 const basePath = process.env.PAGES_URL ? new URL(process.env.PAGES_URL).pathname.replace(/\/$/, "") : "";
 
+test("write-ups use month-only metadata without Jekyll’s reserved date field", async ({ page }) => {
+  for (const post of posts) {
+    expect(post, post.slug).not.toHaveProperty("date");
+    expect(post.month, post.slug).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
+  }
+  await page.goto("./writeups/");
+  const months = page.locator(".post-row time");
+  await expect(months).toHaveCount(published.length);
+  const ordered: string[] = published.map((post) => post.month).sort().reverse();
+  expect(await months.evaluateAll((items) => items.map((item) => item.getAttribute("datetime")))).toEqual(ordered);
+  await expect(months).toHaveText(ordered.map((month) =>
+    new Date(`${month}-15`).toLocaleDateString("en-GB", { month: "long", year: "numeric" })));
+});
+
 test("the notebook has a matching puzzle, direct routes and a downloadable résumé", async ({ page, request }) => {
   await page.goto("./");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Stanley Neoh");
@@ -72,9 +86,10 @@ test("every published article has a direct route and working navigation on a sma
     const link = page.locator(".post-row").filter({ hasText: title });
     await expect(link).toHaveAttribute("href", new RegExp(`^${basePath}/writeups/${slug}/?$`));
   }
-  for (const { slug, title } of published) {
+  for (const { slug, title, month } of published) {
     await page.goto(`./writeups/${slug}/`);
     await expect(page.locator("h1")).toHaveText(title);
+    await expect(page.locator(".article-byline time")).toHaveAttribute("datetime", month);
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator(".katex-error")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
