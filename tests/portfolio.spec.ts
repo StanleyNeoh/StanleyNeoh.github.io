@@ -109,6 +109,8 @@ test("theme, contact, experience and education remain accessible from a phone", 
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("neohstanley@gmail.com");
   await page.getByRole("button", { name: /theme/ }).click();
   await page.getByRole("link", { name: "Experience", exact: true }).click();
+  await expect(page).toHaveURL(/\/experience\/?$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Experience");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
