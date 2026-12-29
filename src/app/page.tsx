@@ -16,13 +16,13 @@ export default function Home() {
         <Image className="portrait" src={portrait} alt={profile.name} width={88} height={88} unoptimized preload />
         <div>
           <h1>{profile.name}</h1>
-          <p>Quant developer · Singapore</p>
+          <p>Quant researcher &amp; developer <span>Singapore</span></p>
         </div>
       </div>
       <div className="bio">
         <p>
-          At WorldQuant, I researched trading signals in financial text. In 2027 I’ll join the
-          D1 Asia team at Citadel Securities to work on high-frequency trading in C++.
+          I’m joining the D1 Asia team at Citadel Securities in 2027 to work on high-frequency
+          trading in C++. Previously at WorldQuant, I researched trading signals in financial text.
         </p>
         <p>
           This is my notebook for the things I build outside work, from a route planner

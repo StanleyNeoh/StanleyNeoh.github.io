@@ -94,6 +94,9 @@ test("touching a price then buying shows the execution price", async ({ browser,
 
 test("Drawbridge uses the desktop captures and explains how a follow-up branches", async ({ page }) => {
   await page.goto("./writeups/drawbridge/");
+  const navigation = page.getByRole("navigation", { name: "In this write-up" });
+  await expect(navigation.getByRole("link", { name: "Open app" })).toHaveAttribute("href", "https://drawbridge.ankvale.com/");
+  await expect(navigation.getByRole("link", { name: "GitHub" })).toHaveCount(0);
   const gallery = page.getByRole("figure", { name: "Drawbridge desktop app" });
   const image = gallery.getByRole("img");
   for (const [label, file] of [["Chat", "conversation"], ["Notes", "markdown"], ["Passage", "select"], ["Region", "region"]]) {

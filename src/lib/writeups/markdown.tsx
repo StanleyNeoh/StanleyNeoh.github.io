@@ -15,6 +15,8 @@ import { CombinedScore, Convolution, Padding, Pairing } from "@/components/write
 import { Forward, Inverse, Multiply } from "@/components/writeups/dft/transform-steps";
 import { Spectrum } from "@/components/writeups/dft/spectrum";
 import { AimDiagram } from "@/components/writeups/figures/aim";
+import { Gallery } from "@/components/writeups/kinetic/gallery";
+import { nightShift, pilotDesigns } from "@/components/writeups/kinetic/frames";
 import { Detour } from "@/components/writeups/figures/detour";
 import { MoveFlow, PrintFlow } from "@/components/writeups/figures/flow";
 import { ForestDiagram } from "@/components/writeups/figures/forest";
@@ -28,6 +30,8 @@ import { publicPath } from "@/lib/public-path";
 // Articles are local Markdown, never executable JSX. Only these named embeds are allowed.
 const embeds = {
   aim: AimDiagram,
+  nightShift: () => <Gallery label="Night Shift time trial" collections={[nightShift]} />,
+  pilotDesigns: () => <Gallery label="Pilot design iterations" collections={[pilotDesigns]} />,
   detour: Detour,
   forest: ForestDiagram,
   printing: PrintFlow,

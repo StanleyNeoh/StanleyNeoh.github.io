@@ -28,7 +28,8 @@ test("write-ups use month-only metadata without Jekyll’s reserved date field",
 test("the notebook introduces recent writing, the archive and a downloadable résumé", async ({ page, request }) => {
   await page.goto("./");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Stanley Neoh");
-  await expect(page.locator(".bio")).toContainText("D1 Asia team at Citadel Securities");
+  await expect(page.locator(".identity")).toContainText("Quant researcher & developer");
+  await expect(page.locator(".bio p").first()).toHaveText(/D1 Asia team at Citadel Securities.*Previously at WorldQuant/s);
   await expect(page.getByRole("img", { name: "Stanley Neoh" })).toBeVisible();
   await expect(page.locator(".nav-link")).toHaveText(["Home", "Experience", "Projects", "Write-ups"]);
   await expect(page.locator(".nav-link[aria-current]")).toHaveText("Home");
@@ -104,13 +105,15 @@ test("every published article has a direct route and working navigation on a sma
   expect(errors).toEqual([]);
 });
 
-test("theme, contact, experience and education remain accessible from a phone", async ({ context, page }) => {
-  await context.grantPermissions(["clipboard-write", "clipboard-read"]);
+test("theme, contact, experience and education remain accessible from a phone", async ({ browserName, context, page }) => {
+  if (browserName === "chromium") await context.grantPermissions(["clipboard-write", "clipboard-read"]);
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("./");
   await page.getByRole("button", { name: "Copy email address" }).click();
   await expect(page.getByText("Copied", { exact: true })).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("neohstanley@gmail.com");
+  if (browserName === "chromium") {
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("neohstanley@gmail.com");
+  }
   await page.getByRole("button", { name: /theme/ }).click();
   await page.getByRole("link", { name: "Experience", exact: true }).click();
   await expect(page).toHaveURL(/\/experience\/?$/);
@@ -120,6 +123,18 @@ test("theme, contact, experience and education remain accessible from a phone", 
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator(".nav-link[aria-current]")).toHaveText("Experience");
   await expect(page.locator(".experience-list .job")).toHaveCount(6);
+  const logos = page.locator(".job img");
+  await expect(logos).toHaveCount(8);
+  const files = await logos.evaluateAll(async (images: HTMLImageElement[]) => Promise.all(images.map(async (img) => {
+    img.loading = "eager";
+    await img.decode();
+    return { src: img.getAttribute("src"), alt: img.getAttribute("alt") };
+  })));
+  expect(new Set(files.map(({ src }) => src)).size).toBe(8);
+  for (const { src, alt } of files) {
+    expect(src).toMatch(new RegExp(`^${basePath}/organizations/`));
+    expect(alt).toBe("");
+  }
   await expect(page.locator(".experience-list .job").first()).toContainText("Starting 2027");
   await expect(page.locator(".experience-list .job").first()).toContainText("C++ HFT Quant Developer, D1 Asia");
   const education = page.locator("#education");
@@ -140,14 +155,21 @@ test("the text, project links and equations are accessible without JavaScript", 
   await page.goto("./writeups/dft-string/");
   await expect(page.locator(".article-copy .katex-display").first()).toBeVisible();
   await expect(page.getByText("Where the FFT helps", { exact: true }).last()).toBeVisible();
+  await page.goto("./writeups/kinetic-overcharge/field-kit/");
+  const atlas = page.getByRole("figure", { name: "Arena studies and time trials" });
+  const flights = atlas.getByRole("link", { name: "Flight", exact: true });
+  await expect(flights).toHaveCount(10);
+  await expect(flights.first()).toBeVisible();
   await page.close();
 });
+
+const fieldKit = "writeups/kinetic-overcharge/field-kit/";
 
 if (process.env.PAGES_URL) {
   const site = new URL(process.env.PAGES_URL);
   site.pathname = site.pathname.replace(/\/?$/, "/");
   test("the Pages export serves canonical metadata, images and local write-up links under its base path", async ({ page, request }) => {
-    for (const route of ["", "projects/", "experience/", "writeups/", ...published.map(({ slug }) => `writeups/${slug}/`)]) {
+    for (const route of ["", "projects/", "experience/", "writeups/", fieldKit, ...published.map(({ slug }) => `writeups/${slug}/`)]) {
       await page.goto(`./${route}`);
       const url = new URL(route, site).href;
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", url);
@@ -163,13 +185,13 @@ if (process.env.PAGES_URL) {
   });
 }
 
-test("the sitemap contains only the four sections and published write-ups", async ({ request }) => {
+test("the sitemap lists the four sections, the field kit and published write-ups", async ({ request }) => {
   const site = new URL(process.env.PAGES_URL || process.env.SITE_URL || "https://stanleyneoh.github.io");
   site.pathname = site.pathname.replace(/\/?$/, "/");
   const response = await request.get("./sitemap.xml");
   expect(response.status()).toBe(200);
   const links = Array.from((await response.text()).matchAll(/<loc>(.*?)<\/loc>/g), (match) => match[1]);
-  const expected = ["", "experience/", "projects/", "writeups/", ...published.map(({ slug }) => `writeups/${slug}/`)];
+  const expected = ["", "experience/", "projects/", "writeups/", fieldKit, ...published.map(({ slug }) => `writeups/${slug}/`)];
   expect(links.sort()).toEqual(expected.map((path) => new URL(path, site).href).sort());
   for (const post of posts.filter((post) => !post.published && post.published !== undefined)) {
     expect((await request.get(`./writeups/${post.slug}/`)).status()).toBe(404);

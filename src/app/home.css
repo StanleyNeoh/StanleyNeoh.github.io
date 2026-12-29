@@ -7,6 +7,7 @@
   border-radius: 50%;
 }
 .identity p { font-size: 16px; color: var(--subtle); margin-top: 7px; letter-spacing: -.014em; }
+.identity p span::before { content: "· "; }
 .bio {
   max-width: 60ch;
   margin-top: clamp(23px, 3.1vw, 34px);
@@ -30,6 +31,10 @@
   .recent-heading { margin-bottom: 8px; }
   .recent-heading h2 { font-size: clamp(21px, 6.3vw, 28px); }
   .recent-heading .text-link { font-size: 13px; gap: 4px; }
+}
+@media (max-width: 420px) {
+  .identity p span { display: block; }
+  .identity p span::before { content: none; }
 }
 @media (max-width: 365px) {
   .identity { gap: 12px; }

@@ -1,0 +1,56 @@
+.kit h1 {
+  margin-block: 22px 16px;
+  font-size: clamp(38px, 5.4vw, 58px);
+  line-height: 1.08;
+}
+.kit > p, .kit section > p {
+  color: var(--secondary);
+  line-height: 1.6;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+.kit > p { font-size: clamp(17px, 2.2vw, 20px); }
+.kit nav {
+  display: flex;
+  gap: 0 clamp(12px, 3vw, 28px);
+  flex-wrap: wrap;
+  margin-top: 18px;
+  color: var(--accent);
+  font-size: clamp(13px, 2vw, 15px);
+  font-weight: 500;
+  letter-spacing: -.015em;
+}
+.kit nav a { padding-block: 12px; }
+.kit nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.kit section {
+  border-top: 1px solid var(--edge);
+  margin-top: clamp(32px, 5vw, 56px);
+  padding-top: clamp(25px, 4vw, 40px);
+}
+.kit section:first-of-type { margin-top: 10px; }
+.kit section > p { font-size: clamp(16px, 1.7vw, 18px); }
+.kit h2 {
+  font: 510 clamp(29px, 3.8vw, 37px)/1.18 var(--font-serif);
+  letter-spacing: -.038em;
+  margin-bottom: 12px;
+}
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  border-top: 1px solid var(--edge);
+  margin-top: 42px;
+  padding-top: 24px;
+}
+.credits p { flex-basis: 100%; color: var(--subtle); font-size: 14px; }
+.credits a { min-height: 40px; }
+.credits a:last-child { margin-left: auto; }
+@media (max-width: 420px) {
+  .kit nav { justify-content: space-between; gap: 0 8px; }
+  .credits { gap: 8px 12px; }
+  .credits a { font-size: 13px; gap: 3px; }
+}
+@media print {
+  .kit nav, .kit > a, .credits { display: none; }
+  .kit section { break-inside: avoid; }
+}

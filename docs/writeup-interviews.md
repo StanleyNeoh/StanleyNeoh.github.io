@@ -22,9 +22,12 @@ These are working notes from Stanley’s voice notes. Keep them outside the publ
 - Keep the eventual write-ups in my voice. Check technical details against the actual project repositories and supplement the high-level account with concrete examples from the code. Keep my recollections distinct from what the implementation does today.
 - Use real application screenshots where possible. Avoid mock interfaces standing in for the product. Diagrams are welcome when they explain something hard to see in a screenshot, such as a thought process, an architecture, a flow or the relationships in a tree.
 - Update the portfolio’s project summaries alongside the articles. Keep the public site and this interview log separate.
-- **Homepage idea for later.** The current interactive DFT example and its direct link can make the whole portfolio look like a site about that one topic. Give visitors a brief sense of what’s here and show a selection of recent articles or write-ups. The precise layout is still open.
+- Introduce me as a quant researcher and developer in Singapore. Lead with joining Citadel Securities in 2027 and then cover my previous research at WorldQuant. Keep recent write-ups on the homepage so the DFT example is one of several projects visitors can discover.
+- Show each employer’s and university’s logo on Experience. See [media sources](portfolio-media.md) for the originals.
 
 ## 1. Drawbridge
+
+- Use [the deployed Drawbridge site](https://drawbridge.ankvale.com/) for the project and article links. Keep the code references next to the implementation details they support.
 
 ### What I wanted to remember
 
@@ -82,6 +85,8 @@ These are implementation details checked separately against [Drawbridge v0.0.1](
 - One possible worked example, suggested during editing, is a question about the scaling factor in section 3.2.1 followed by a detour into softmax gradients. Present it explicitly as a hypothetical illustration.
 
 ## 2. Kinetic Overcharge
+
+- Use both versions of the game and successive rounds of concept art in the write-up. Keep the [field kit](../src/app/writeups/kinetic-overcharge/field-kit/page.tsx) as a separate reference linked from it. [Capture notes](portfolio-media.md) distinguish actual runs from studies and model renders.
 
 ### How we turned gliding into flight
 
@@ -172,6 +177,7 @@ Checked the [public V2.2.2 source](https://github.com/StanleyNeoh/kinetic-overch
 
 ### What I learnt from supporting it
 
+- Close with what worked for the seller and how it changed my approach to logging and observability.
 - **At least 13 Facebook Live sales** had used StreamToPrint by the time of this interview in December 2026. That’s a lower bound on sessions with this seller. There’s no count here of customers, orders or labels.
 - The main lesson was observability. If a label doesn’t come out during a live sale, I need to work backwards. Did the comment reach my server? Did the phone receive it and recognise an order? Did the printer get the job? Those are the questions I want to be able to answer after the fact.
 - I didn’t have the seller’s phone and printer in front of me. I had to learn how to use logs and native crash reports to investigate failures I couldn’t reproduce. Moving work onto the server gave me a place to investigate an incident and make fixes, while the phone handled the parts that needed to happen beside the printer.
@@ -216,7 +222,8 @@ Checked the [public V2.2.2 source](https://github.com/StanleyNeoh/kinetic-overch
 ### Taking it out on the bike
 
 - I did ride a route AlwaysPCN suggested. The map gave me a good idea of what to expect before setting off. Once I was on the bike, though, I found the web app awkward to use while cycling.
-- That’s why I want to build a mobile app next. Leave the specific ride and planned features open. I haven’t said which route I tried or what the mobile app will do.
+- That’s why I want to build a mobile app next. I haven’t said which route I tried.
+- The current network is a snapshot. I want to look into data.gov.sg as another source, periodically check for updates and eventually make this planner part of a broader cycling product. These are ideas for future work.
 
 ### Source checks for the eventual article
 
@@ -233,12 +240,12 @@ Checked the [public V2.2.2 source](https://github.com/StanleyNeoh/kinetic-overch
 
 ## 5. SDL Mini Projects
 
-Stanley picked three examples for the write-up. Use **Connect Four** for event handling, **ParticleBox** for hardware empathy and **Pong** for reinventing type lists and a variant. Tell the story of how an event crosses threads once, in Connect Four.
+Stanley picked three examples for the write-up. Use **Connect Four** for event handling, **ParticleBox** for mechanical sympathy and **Pong** for reinventing type lists and a variant. Tell the story of how an event crosses threads once, in Connect Four.
 
 ### Why I wanted to get closer to the hardware
 
 - I’d always been curious about low-level programming in C++. When I worked in Python or JavaScript, I could get a lot done without thinking about which system calls I was making or what would change if I ran the same program on a different operating system. I wanted to understand more of what was going on underneath.
-- At NUS, both **CS3210 Parallel Computing** and **CS3211 Parallel and Concurrent Programming** got me thinking about **hardware empathy**. You can come up with an algorithm that does less work on paper and still lose to a simpler one because you keep jumping around in memory. At the sizes you actually run, how well the data fits in the cache and how you access it can matter more than the difference in complexity.
+- At NUS, both **CS3210 Parallel Computing** and **CS3211 Parallel and Concurrent Programming** got me thinking about **mechanical sympathy**. You can come up with an algorithm that does less work on paper and still lose to a simpler one because you keep jumping around in memory. At the sizes you actually run, how well the data fits in the cache and how you access it can matter more than the difference in complexity.
 - I wanted a C++ project big enough to run into those decisions myself. When I went looking for beginner projects, I kept coming across web servers, scripts and command-line tools. I’d tried building a [CHIP-8 emulator](../content/writeups/chip8.md) and enjoyed the course projects, but I wanted something I could put in front of my friends and let them try.
 - SDL2 gave me a way to do that. Making little games was a lot more fun. Once I had an interface people could interact with, I also had to figure out how to organise a whole application. Who owned the window? What happened between someone clicking a column and the game changing on screen?
 
@@ -268,7 +275,7 @@ Stanley picked three examples for the write-up. Use **Connect Four** for event h
 ### Source checks for the eventual article
 
 - Stanley confirmed that **both** [NUS courses](https://www.comp.nus.edu.sg/programmes/ug/focus/parallel/) influenced him. The [order book](https://github.com/StanleyNeoh/cpp-orderbook) was specifically a CS3211 assignment.
-- Keep Stanley’s phrase “hardware empathy”. The term [mechanical sympathy](https://martinfowler.com/articles/mechanical-sympathy-principles.html) is also used for designing software with an understanding of the underlying hardware. Use the cache example to explain the idea in plain language.
+- Stanley confirmed he meant **mechanical sympathy**. Credit [Martin Thompson’s account](https://mechanical-sympathy.blogspot.com/2011/07/why-mechanical-sympathy.html) of Jackie Stewart’s racing analogy and use the cache example to explain it.
 - The [top-level build file](https://github.com/StanleyNeoh/sdl-minis/blob/9bab805937c5e0c180a92761724a58f19aaff12a/CMakeLists.txt#L9-L40) requests **C++20**, SDL2 and Dear ImGui. The [portfolio entry](../content/writeups/sdl-minis.md) currently lists C++17. Reconcile that when editing the site. The [socket wrapper](https://github.com/StanleyNeoh/sdl-minis/blob/9bab805937c5e0c180a92761724a58f19aaff12a/9-p2p-pong/lib/common/platform_socket.hpp#L4-L58) is one example of where the Windows and Unix code paths differ.
 - Keep the distinction between choosing to share one instance and enforcing that restriction in a class. ParticleBox keeps [the window and renderer in the UI namespace](https://github.com/StanleyNeoh/sdl-minis/blob/9bab805937c5e0c180a92761724a58f19aaff12a/6-particlebox/ui.hpp#L11-L18). Pong [defines one shared game object](https://github.com/StanleyNeoh/sdl-minis/blob/9bab805937c5e0c180a92761724a58f19aaff12a/9-p2p-pong/pong/pong.cpp#L5-L25) and [declares it in the header](https://github.com/StanleyNeoh/sdl-minis/blob/9bab805937c5e0c180a92761724a58f19aaff12a/9-p2p-pong/pong/pong.hpp#L212-L217). A header can expose a declaration without creating global state. These are choices about where the objects live.
 
@@ -280,7 +287,7 @@ Stanley picked three examples for the write-up. Use **Connect Four** for event h
 
 #### ParticleBox
 
-- ParticleBox gives a concrete example of hardware empathy. Its [Use Arena checkbox](https://github.com/StanleyNeoh/sdl-minis/blob/9bab805937c5e0c180a92761724a58f19aaff12a/6-particlebox/main.cpp#L64-L106) switches between [a tree of separately allocated children](https://github.com/StanleyNeoh/sdl-minis/blob/9bab805937c5e0c180a92761724a58f19aaff12a/6-particlebox/quadtree.hpp#L96-L105) and [a tree with reusable pools of nodes and indices](https://github.com/StanleyNeoh/sdl-minis/blob/9bab805937c5e0c180a92761724a58f19aaff12a/6-particlebox/quadtree.hpp#L192-L249). Both divide space into quadrants. What changes is where the next node lives in memory. Avoid claiming a measured speedup from the source alone.
+- ParticleBox gives a concrete example of mechanical sympathy. Its [Use Arena checkbox](https://github.com/StanleyNeoh/sdl-minis/blob/9bab805937c5e0c180a92761724a58f19aaff12a/6-particlebox/main.cpp#L64-L106) switches between [a tree of separately allocated children](https://github.com/StanleyNeoh/sdl-minis/blob/9bab805937c5e0c180a92761724a58f19aaff12a/6-particlebox/quadtree.hpp#L96-L105) and [a tree with reusable pools of nodes and indices](https://github.com/StanleyNeoh/sdl-minis/blob/9bab805937c5e0c180a92761724a58f19aaff12a/6-particlebox/quadtree.hpp#L192-L249). Both divide space into quadrants. What changes is where the next node lives in memory. Avoid claiming a measured speedup from the source alone.
 - In [OpenMP graph colouring mode](https://github.com/StanleyNeoh/sdl-minis/blob/9bab805937c5e0c180a92761724a58f19aaff12a/6-particlebox/particle_box.hpp#L97-L140) the code groups pairs so two collisions in the same batch never update the same particle. For example, A–B and C–D can run together. B–C has to wait because it shares a particle with each pair.
 
 #### Pong

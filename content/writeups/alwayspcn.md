@@ -57,3 +57,9 @@ I’d also love to know about climbs and traffic lights. They’re two of the re
 This was my first big experiment in letting AI handle almost all the implementation. I deliberately spent very little time looking at the code. I kept catching myself wanting to take over. If I decided in advance that it couldn’t do something, I’d never find out whether it could.
 
 I did take the bike out on a route [AlwaysPCN](https://alwayspcn.ankvale.com/) suggested. The map gave me a good idea of what to expect while I was still at home. Once I was cycling, the web app was awkward to use. A mobile app is next on my list.
+
+The map can go out of date, too. AlwaysPCN works from a snapshot of the network I downloaded when I built it. If a path marked as **Future Network** opens tomorrow, AlwaysPCN will still show it as a plan.
+
+I’m looking at two datasets on data.gov.sg, [NParks’ Park Connector Loop](https://data.gov.sg/datasets/d_a69ef89737379f231d2ae93fd1c5707f/view) and [LTA’s Cycling Path Network](https://data.gov.sg/datasets/d_8f468b25193f64be8a16fa7d8f60f553/view). I’d like to have a scheduled job check for new releases and rebuild the graph when the data changes.
+
+Eventually I’d like the park connector planner to be one part of a bigger cycling app, something I can use both to plan a ride at home and to find my way once I’m on the bike.

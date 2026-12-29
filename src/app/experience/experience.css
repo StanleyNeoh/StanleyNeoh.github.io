@@ -1,5 +1,22 @@
 .experience-heading .text-link { min-height: 38px; }
-.job { border-top: 1px solid var(--edge); padding-block: 24px 26px; }
+.job {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 18px;
+  border-top: 1px solid var(--edge);
+  padding-block: 24px 26px;
+}
+.organization-logo {
+  grid-row: 1 / span 3;
+  width: 48px;
+  height: 48px;
+  margin-top: 3px;
+  padding: 6px;
+  object-fit: contain;
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+}
 .job:last-child { padding-bottom: 0; }
 .job-heading { gap: 15px; }
 .job-heading :is(h2, h3) {
@@ -17,13 +34,16 @@
   margin-block: clamp(55px, 7vw, 84px) 25px;
 }
 @media (max-width: 600px) {
-  .job { padding-block: 20px; }
-  .job-heading { gap: 4px 15px; flex-wrap: wrap; }
+  .job { padding-block: 20px; column-gap: 12px; }
+  .organization-logo { grid-row: 1; align-self: center; width: 42px; height: 42px; margin: 0; }
+  .job-heading { gap: 3px; flex-direction: column; }
   .job-heading span { font-size: 12.5px; }
-  .position, .job-summary { font-size: 15px; }
+  .position, .job-summary { grid-column: 1 / -1; font-size: 15px; }
+  .position { margin-top: 11px; }
 }
 @media print {
-  .job { padding-block: 3mm; break-inside: avoid; }
+  .job { padding-block: 3mm; break-inside: avoid; column-gap: 3mm; }
+  .organization-logo { width: 9mm; height: 9mm; padding: 1mm; border-radius: 2mm; }
   .experience-heading .page-title { font-size: 27pt; margin-bottom: 4mm; }
   .experience-heading .text-link { display: none; }
   .job-heading :is(h2, h3) { font-size: 14pt; }

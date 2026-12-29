@@ -89,6 +89,16 @@ h1, .page-title {
 .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .text-link:hover .arrow-out { transform: translate(2px, -2px); }
 .site-header { background: var(--background); }
+/* Mobile Safari can expose the page above a sticky element as its toolbars move.
+   Extend the opaque background upwards without changing the nav or anchor offsets. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: calc(100% + env(safe-area-inset-top, 0px));
+  background: inherit;
+  pointer-events: none;
+}
 .site-header nav { height: var(--nav-height); border-bottom: 1px solid var(--border); gap: clamp(24px, 4vw, 40px); }
 .nav-link {
   display: inline-flex;

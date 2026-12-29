@@ -14,7 +14,11 @@ featured: false
 
 In Python or JavaScript I could get a surprising amount done without thinking about the hardware, which system calls I was making or what would change on another platform. I’d always been curious about what was going on underneath.
 
-Two courses at NUS, CS3210 Parallel Computing and CS3211 Parallel and Concurrent Programming, got me thinking about what I call **hardware empathy**. You can come up with a clever algorithm that does fewer operations and still lose to a simple loop over contiguous memory. If the clever one spends its time waiting for data to arrive in the cache, counting operations only gets you so far.
+Two courses at NUS, CS3210 Parallel Computing and CS3211 Parallel and Concurrent Programming, left me with a question. How could a clever algorithm that does fewer operations lose to a simple loop over an array?
+
+I like the term [**mechanical sympathy**](https://mechanical-sympathy.blogspot.com/2011/07/why-mechanical-sympathy.html), which Martin Thompson borrowed from Formula One driver Jackie Stewart. Thompson writes, “He believed the best drivers had enough understanding of how a machine worked so they could work in harmony with it.”
+
+For me, it clicked with cache locality. When I walk through an array, the CPU can fetch several of the values I’ll need next in one cache line. If I’m following pointers all over memory, I might spend more time waiting for those values than I saved by doing less work.
 
 I’d had a go at a [CHIP-8 emulator](/writeups/chip8/). Looking for more beginner projects, I kept finding web servers and command-line tools. With SDL2 I could put something on screen, hand it to a friend and let them play. That made writing C++ a lot more enjoyable.
 

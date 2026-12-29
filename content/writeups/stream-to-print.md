@@ -37,7 +37,7 @@ I moved collection onto a server I controlled. One container ran a worker for ac
 printing
 ```
 
-I adapted a community GraphQL client that could fetch comments without running the whole page in Chromium. The delay came down, although I had to slow the requests down when I hit rate limits. Once the app was approved, I could use Meta’s official Graph API for the Page the seller authorised. I kept a switch between the two collectors.
+I adapted a community GraphQL client that could fetch comments without running the whole page in Chromium. The delay came down, although I had to slow the requests down when I hit rate limits. Once the app was approved, I could use Meta’s official Graph API for the Page the seller authorised. I kept a switch between the two collectors. Other clients can also receive signed batches of comments through a [webhook](https://streamtoprint.ankvale.com/docs).
 
 I built the iPhone app in SwiftUI. The two [screens above](#demo) show where the seller signs in with Facebook and where he sets up the printer. The app fetches comments from my API, checks the seller’s rules and sends matching labels over Bluetooth.
 
@@ -61,10 +61,10 @@ The seller can pair a regular expression with a print layout. Here’s the rule 
 
 The first group picks out the item code and the second picks out the quantity. Requiring the entire comment to match keeps `Do you have A17 x2?` off the printer. The buyer’s name comes from the comment’s author.
 
-## What I needed after the sale
+## Thirteen live sales later
 
-By December 2026, my brother’s friend had used StreamToPrint for **at least 13 live sales**. I’d started out wondering how to fetch a comment. The question I ended up caring about was how to account for one particular comment hours after the stream ended.
+By December 2026, my brother’s friend had used StreamToPrint for **at least 13 live sales**. The part I’m proudest of is that he could walk around the warehouse with his phone and printer, printing labels as orders came in. I’d started out by tying that same handheld printer to a desk.
 
-I couldn’t borrow his phone and printer every time something went wrong. I had to learn what to log on the server and how to read crash reports from a phone I didn’t have in front of me. I now think about what I’d need to reconstruct a failure while I’m deciding which part of an application should do the work.
+Those first few missing orders changed how I think about observability. If a label didn’t come out, I wanted to be able to follow that one comment. Did the server collect it? Did it match the seller’s rule? Did the app get as far as sending it to the printer?
 
-Keeping the feed separate from the printer had another benefit. Other clients can receive signed batches of comments through a [webhook](https://streamtoprint.ankvale.com/docs). The seller can take his phone and printer wherever the next order is.
+I learnt what to log on the server and how to read crash reports from an iPhone I didn’t have in front of me. Now, when I decide what runs on the phone and what runs on the server, I think about how I’d trace that one comment hours after the sale.

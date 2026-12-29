@@ -1,19 +1,15 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { arenas, arenaSlug } from "@/lib/kinetic-overcharge";
 import { publicPath } from "@/lib/public-path";
 import "./arenas.css";
-
-const arenas = [
-  "Overcharge", "Freefall", "Neon District", "Avalanche", "Orbit",
-  "Reactor", "Rift", "Undertow", "Velocity", "Vertigo",
-];
 
 export function Arenas() {
   const [index, select] = useState(0);
   const start = useRef<{ x: number; y: number } | null>(null);
   const arena = arenas[index];
-  const filename = arena.toLowerCase().replaceAll(" ", "-");
+  const filename = arenaSlug(arena);
   function step(delta: number) {
     select((i) => (i + delta + arenas.length) % arenas.length);
   }

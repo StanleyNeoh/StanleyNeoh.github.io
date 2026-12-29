@@ -10,9 +10,9 @@ import { Header } from "@/components/header";
 import { profile } from "@/lib/portfolio";
 import { canonicalUrl, siteUrl } from "@/lib/site-url";
 
-const title = "Stanley Neoh — Quant Developer & Researcher";
+const title = "Stanley Neoh — Quant Researcher & Developer";
 const description =
-  "Stanley Neoh, quant developer in Singapore. Project stories, interactive explanations and lessons from building games, desktop apps and C++ systems.";
+  "Stanley Neoh, quant researcher and developer in Singapore. Project stories and interactive explanations about games, desktop apps and C++ systems.";
 const canonical = canonicalUrl("/");
 
 export const metadata: Metadata = {

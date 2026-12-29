@@ -1,0 +1,149 @@
+.gallery {
+  margin-block: 24px;
+  color: var(--secondary);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+}
+.selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--subtle);
+}
+.selector select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--foreground);
+  background: var(--background);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.full {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: var(--muted);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.full img { object-fit: contain; }
+.expand {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #0a1019bc;
+  color: white;
+  padding: 9px;
+  border-radius: 50%;
+}
+.full:hover .expand { background: #0a1019; }
+.strip {
+  display: flex;
+  gap: clamp(8px, 2vw, 16px);
+  margin-top: 16px;
+}
+.strip label {
+  flex: 1 1 0;
+  min-width: 0;
+  cursor: pointer;
+  color: var(--subtle);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+.strip img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 7px;
+  margin-bottom: 6px;
+  opacity: .74;
+}
+.strip label:hover img, .strip label:has(:checked) img { opacity: 1; }
+.strip label:has(:checked) { color: var(--accent); }
+.strip input:checked + img { outline: 2px solid var(--accent); outline-offset: 2px; }
+.strip input:focus-visible { outline: none; }
+.strip label:has(:focus-visible) { outline: 2px dashed var(--foreground); outline-offset: 5px; }
+.gallery figcaption {
+  margin-top: 14px;
+  text-wrap: pretty;
+  min-height: 3em;
+}
+.viewer {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  border: none;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding-block: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-bottom));
+  color: #f7f9fe;
+  background: #10151d;
+}
+.viewer::backdrop { background: #10151d; }
+.viewer[open] { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+:global(html):has(.viewer[open]) { overflow: hidden; }
+.toolbar, .controls {
+  display: flex;
+  align-items: center;
+  width: min(100%, 1500px);
+  gap: 12px;
+  padding: 8px clamp(8px, 2vw, 28px);
+  font-size: 14px;
+}
+.toolbar span { margin-right: auto; padding-left: 9px; }
+.toolbar a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: #b7d4ff; }
+.toolbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.viewer button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #536073;
+}
+.viewer button:hover { background: #283447; }
+.viewer :focus-visible { outline-color: white; }
+.enlarged { position: relative; width: min(100%, 1500px); aspect-ratio: 16 / 9; min-height: 0; }
+.enlarged img { object-fit: contain; touch-action: pan-y pinch-zoom; }
+.controls { max-width: 880px; justify-content: space-between; text-align: center; color: #c7d1e0; }
+.controls strong { display: block; font-weight: 550; color: #fff; }
+@media (max-width: 560px) {
+  .gallery { font-size: 14px; }
+  .toolbar, .controls { gap: 7px; font-size: 13px; }
+  .full { border-radius: 8px; }
+  .strip { gap: 9px; margin-top: 12px; }
+  .strip label { font-size: 12px; }
+  .strip img { border-radius: 4px; }
+  .expand { top: 6px; right: 6px; padding: 6px; }
+  .gallery figcaption { margin-top: 10px; }
+}
+/* Keep the image at full height on a phone turned sideways. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .viewer { padding: 0; }
+  .enlarged { height: 100%; }
+  .toolbar, .controls {
+    position: absolute;
+    z-index: 1;
+    padding: 8px;
+    pointer-events: none;
+  }
+  .toolbar { top: 0; justify-content: flex-end; }
+  .viewer button { pointer-events: auto; background: #10151dd9; }
+  .toolbar span, .toolbar a, .controls div { display: none; }
+}
+@media (scripting: none), print {
+  .selector, .strip, .expand { display: none; }
+  .gallery noscript a { display: inline-block; color: var(--accent); margin-left: 10px; }
+}
+@media print { .gallery { font-size: 10pt; break-inside: avoid; } }

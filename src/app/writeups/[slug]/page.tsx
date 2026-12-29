@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUp, ArrowUpRight, ChevronDown } from "lucide-react";
 import { ProjectDemo } from "@/components/demos";
 import { DftLab } from "@/components/writeups/dft/lab";
 import { StepNavigation } from "@/components/writeups/dft/step-navigation";
+import { fieldKitPath, gamePath } from "@/lib/kinetic-overcharge";
 import { profile } from "@/lib/portfolio";
 import { pageMetadata } from "@/lib/site-url";
 import { getWriteups } from "@/lib/writeups/catalog";
@@ -53,6 +54,7 @@ export default async function Article({ params }: PageProps<"/writeups/[slug]">)
               {headings.map(({ id, title }) => <a key={id} href={`#${id}`}>{title}</a>)}
             </details>
           )}
+          {info.path === gamePath && <Link className="text-link" href={fieldKitPath}>Field kit</Link>}
           {info.site && <a className="text-link" href={info.site}>Open app <ArrowUpRight size={15} /></a>}
           {info.source && <a className="text-link" href={info.source}>GitHub <ArrowUpRight size={15} /></a>}
         </nav>

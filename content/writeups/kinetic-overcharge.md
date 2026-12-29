@@ -47,7 +47,9 @@ He used Muse and DeepSeek. In a surprisingly short time he had a good-looking br
 
 I used Godot and GPT-6.3 Astra. I could play my first version, but we had to run a separate server and I had no voice chat. Joining my friend’s game was so easy that I went back and worked on that part of mine. V2 now supports WebRTC rooms, direct hosting and voice chat.
 
-![A pilot gliding through a gate between concrete towers in the original Godot game.](/kinetic-overcharge/glide-v1.png "An early flight through the V1 course. The ten arena previews at the top of this page are from V2.")
+![A pilot gliding towards a ring between concrete towers with both wings out.](/kinetic-overcharge/glide-v1.png "My first Godot version, V1. From behind the pilot you can see how much room the wings take up between the buildings.")
+
+![A first-person view of the Operator’s launcher pointing down the same street.](/kinetic-overcharge/field-kit/v1-launcher.webp "The same street through Operator’s eyes in V1. This time I had a rocket launcher to work with.")
 
 ## What I kept in Godot
 
@@ -55,9 +57,29 @@ I spent about a week going back and forth between prompting, generating concept 
 
 In [V2’s flight code](https://github.com/StanleyNeoh/kinetic-overcharge/blob/v2.2.2/v2/game/pilot.gd#L276-L306), diving builds speed, climbing spends it and a fast turn needs more room. Pull up too steeply and you can stall. The [rear boost](https://github.com/StanleyNeoh/kinetic-overcharge/blob/v2.2.2/v2/game/pilot.gd#L450-L465) adds to your existing velocity. It normally costs 10 HP and delays healing. If you skim close to terrain, the pulse is 35% stronger. That gives me a reason to risk squeezing through a gap at speed.
 
+Here’s what that looks like on **Night Shift**, a time trial in Neon District. Switch between **Glide** and **Boost** and watch the two numbers at the bottom of the screen. There’s about a third of a second between those frames.
+
+```demo
+nightShift
+```
+
 The Operator still has a homing missile. [Acquiring a lock](https://github.com/StanleyNeoh/kinetic-overcharge/blob/v2.2.2/v2/game/team_combat.gd#L1883-L1935) starts with the visible opponent closest to the centre of your aim, within 25°. Keep them visible and within 35° for 0.2 seconds. The missile leads a moving target, has a limited turning rate and loses guidance when the target breaks line of sight. Those buildings are quite useful when you’re being chased.
 
+![A missile inbound alert above an opponent at the far end of the V2 training range.](/kinetic-overcharge/field-kit/v2-missile.webp "The receiving end of the lock-on in V2. The training range lets you practise breaking line of sight.")
+
 [The game](https://github.com/StanleyNeoh/kinetic-overcharge/tree/master/v2/game) supports up to eight players. Hacker, Rogue and Operator all have wings and a grapple. There’s team combat, Pursuit and [five time trials in each of the ten arenas](https://github.com/StanleyNeoh/kinetic-overcharge/tree/master/v2/docs/studies/arena-plans). On a first run I’m usually looking for the next gate. On the second I’m already thinking about the angle I’ll leave it at.
+
+## The same three pilots
+
+Hacker, Operator and Rogue were names we’d come up with in Minecraft. Now I had to decide what they actually looked like. I used AI to explore different designs, then compared each set of drawings with the 3D models. Follow any one pilot across the four images below.
+
+```demo
+pilotDesigns
+```
+
+One detail I like is that you can still tell the pilots apart from behind. When the whole team is wearing blue and flying away from you, you can pick out Operator by the shape of his wings.
+
+I put the [Kinetic Overcharge field kit](/writeups/kinetic-overcharge/field-kit/) together so you can compare both versions of the game, see the pilots with their wings open and follow each of the ten arenas from concept art to a flight through it.
 
 ## How long do I want the AI to work on its own?
 

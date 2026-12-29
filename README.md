@@ -76,6 +76,8 @@ For diagrams inside an article, the [Markdown renderer](src/lib/writeups/markdow
 | Name, contact details, work history and navigation | [portfolio.ts](src/lib/portfolio.ts) |
 | Introduction and recent write-ups | [page.tsx](src/app/page.tsx) and [list.tsx](src/components/writeups/list.tsx) |
 | Education | [education.tsx](src/app/experience/education.tsx) |
+| Organisation logos and game captures | [Media sources](docs/portfolio-media.md) |
+| Kinetic Overcharge field kit | [Page](src/app/writeups/kinetic-overcharge/field-kit/page.tsx) and [image collections](src/app/writeups/kinetic-overcharge/field-kit/collections.ts) |
 | Projects and articles | [Markdown files](content/writeups/) |
 | Type, colours and light/dark themes | [globals.css](src/app/globals.css) |
 | Portrait and link preview | [Portrait](src/app/stanley-neoh.webp) and [social image](src/app/opengraph-image.png) |

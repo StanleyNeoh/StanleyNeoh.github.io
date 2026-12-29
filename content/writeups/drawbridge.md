@@ -4,7 +4,7 @@ cover: /drawbridge/conversation.webp
 title: Where did this question come from?
 month: 2026-12
 description: When I reread a paper, I want to see the questions I had the first time and try answering them myself. I built Drawbridge to keep my notes and AI conversations attached to the passages that started them.
-source: https://github.com/StanleyNeoh/drawbridge
+site: https://drawbridge.ankvale.com/
 tools: [Electron, React, TypeScript]
 demo: drawbridge
 published: true
@@ -59,4 +59,4 @@ The same question keeps coming up in Markdown autocomplete. What’s before the 
 
 Development was heavily AI-assisted. [Matt Pocock’s skills](https://github.com/mattpocock/skills) helped me turn the reading experience I had in mind into issues an agent could work through independently. It took several iterations to settle on the [data model](https://github.com/StanleyNeoh/drawbridge/blob/v0.0.1/docs/DOMAIN.md).
 
-[Drawbridge is open source](https://github.com/StanleyNeoh/drawbridge) and available to try. I’m still working it into my own reading routine. The test I care most about comes a few weeks after I’ve read a paper, when I can open an old question, leave the answer closed and see how far I get on my own.
+[Drawbridge](https://drawbridge.ankvale.com/) is open source and available to try. I’m still working it into my own reading routine. The test I care most about comes a few weeks after I’ve read a paper, when I can open an old question, leave the answer closed and see how far I get on my own.
