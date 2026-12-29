@@ -44,7 +44,7 @@
 .article-copy > :is(ol, ul) { margin-top: 16px; padding-left: 1.5em; }
 .article-copy > ol { list-style: decimal; }
 .article-copy > ul { list-style: disc; }
-.article-copy li + li { margin-top: 6px; }
+.article-copy > :is(ul, ol) li + li { margin-top: 6px; }
 .article-copy code { font-size: .89em; color: var(--foreground); letter-spacing: .012em; }
 .article-copy pre, .article-table { max-width: 100%; overflow-x: auto; margin-top: 22px; }
 .article-copy pre { padding: 16px 20px; background: var(--muted); border-radius: 6px; }

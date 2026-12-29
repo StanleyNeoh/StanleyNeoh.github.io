@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getWriteups } from "@/lib/writeups/catalog";
 import { pageMetadata } from "@/lib/site-url";
-import { ProjectPreview } from "./preview";
+import { ProjectPreview } from "@/components/project-preview";
 import "./projects.css";
 
 export const metadata = pageMetadata(

@@ -38,7 +38,7 @@ export function ParticleBox() {
   }
 
   return (
-    <Demo title="ParticleBox" badge="Quadtree" reset={reset}>
+    <Demo title="ParticleBox" badge="Quadtree illustration" reset={reset}>
       <svg
         className="demo-visual particle-box"
         viewBox="0 0 500 230"

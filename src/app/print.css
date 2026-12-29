@@ -12,11 +12,10 @@
     --marker: #f6e5ad;
     --marked-ink: #44360d;
   }
-  .site-header, .skip-link, .copy-email, .note-controls, .note-guide, .demo { display: none; }
+  .site-header, .skip-link, .copy-email, .demo { display: none; }
   .shell { width: 100%; }
   main.shell { padding-block: 0 8mm; }
   .site-footer { padding-block: 3mm; break-inside: avoid; }
   .site-footer .full-email { display: block; }
   .site-footer .short-email { display: none; }
-  .matching-note { print-color-adjust: exact; }
 }

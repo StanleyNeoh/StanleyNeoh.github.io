@@ -1,0 +1,64 @@
+.forest-diagram { margin-block: 28px; break-inside: avoid; }
+.forest-layout {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  border-block: 1px solid var(--edge);
+  padding-block: 24px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.forest-tree button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  gap: 11px;
+  background: var(--background);
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--foreground);
+}
+.forest-tree button:hover { border-color: var(--accent); }
+.forest-tree button[aria-pressed=true] {
+  color: var(--accent);
+  border-color: currentColor;
+  background: color-mix(in srgb, var(--accent) 6%, var(--background));
+}
+.forest-tree small { display: block; color: var(--subtle); font-size: 12px; }
+.forest-tree svg { flex-shrink: 0; }
+.forest-tree ul { padding-left: 22px; }
+.forest-tree ul > li { position: relative; padding: 13px 0 0 24px; margin: 0; }
+.forest-tree li::before {
+  position: absolute;
+  content: "";
+  width: 24px;
+  height: 44px;
+  top: 0;
+  left: 0;
+  border: solid var(--plus);
+  border-width: 0 0 1.5px 1.5px;
+  border-bottom-left-radius: 9px;
+}
+.forest-tree li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: 30px 0 0;
+  width: 1px;
+  background: var(--plus);
+}
+.forest-detail p { margin-top: 9px; text-wrap: pretty; }
+.forest-diagram figcaption { font-size: 14px; color: var(--subtle); margin-top: 10px; line-height: 1.5; }
+@media (max-width: 690px) {
+  .forest-layout { grid-template-columns: 1fr; font-size: 14px; gap: 16px; padding-block: 18px; }
+  .forest-tree ul { padding-left: 16px; }
+  .forest-tree ul > li { padding-left: 16px; }
+  .forest-tree li::before { width: 16px; }
+  .forest-diagram figcaption { font-size: 13px; }
+}
+@media (scripting: none), print {
+  .forest-tree button { cursor: default; }
+  .forest-diagram figcaption { display: none; }
+}

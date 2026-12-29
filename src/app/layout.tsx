@@ -12,7 +12,7 @@ import { canonicalUrl, siteUrl } from "@/lib/site-url";
 
 const title = "Stanley Neoh — Quant Developer & Researcher";
 const description =
-  "Stanley Neoh’s notebook on quantitative research, C++ engineering and interactive mathematics. Joining Citadel Securities’ D1 Asia team in 2027.";
+  "Stanley Neoh, quant developer in Singapore. Project stories, interactive explanations and lessons from building games, desktop apps and C++ systems.";
 const canonical = canonicalUrl("/");
 
 export const metadata: Metadata = {

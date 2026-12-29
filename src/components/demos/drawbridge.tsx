@@ -1,61 +1,36 @@
-import { useState } from "react";
-import Link from "next/link";
-import { ArrowUpRight, FileText, MessageCircle } from "lucide-react";
-import { Demo } from "./demo";
-import "./drawbridge.css";
-
-const notes = [
-  {
-    label: "Score",
-    question: "Why is a wildcard worth zero?",
-    passage: "Equal letters give a squared difference of zero, and a wildcard gives a weight of zero.",
-    anchor: "why-zero-means-a-match",
-  },
-  {
-    label: "Reversal",
-    question: "Why reverse the text?",
-    passage: <>When we multiply, the coefficient of x<sup>k</sup> collects all pairs whose indices add up to k.</>,
-    anchor: "two-convolutions",
-  },
-  {
-    label: "Padding",
-    question: "Why do we need 16 points?",
-    passage: "I pad both lists with zeros to the next power of two that fits. For our lengths 3 and 11, that’s 16.",
-    anchor: "why-pad-with-zeros",
-  },
-];
+import { Screenshots } from "./screenshots";
 
 export function Drawbridge() {
-  const [selected, select] = useState(1);
-  const note = notes[selected];
-
   return (
-    <Demo title="Linked notes" badge="Sample Forest" reset={() => select(1)}>
-      <div className="forest flex flex-col">
-        <div className="forest-root flex items-center justify-center">
-          <FileText size={16} /> DFT String.md
-        </div>
-        <svg aria-hidden="true" className="forest-branches" viewBox="0 0 300 46" preserveAspectRatio="none">
-          {["M150 0 V9 Q150 23 136 23 H64 Q50 23 50 37 V46", "M150 0 V46",
-            "M150 0 V9 Q150 23 164 23 H236 Q250 23 250 37 V46"].map((d, i) => (
-            <path key={i} d={d} stroke={selected === i ? "#89b0ff" : "#3c4961"} fill="none" vectorEffect="non-scaling-stroke" strokeWidth="1.5" />
-          ))}
-        </svg>
-        <div className="forest-notes grid grid-cols-3" aria-label="Linked questions" role="group">
-          {notes.map(({ label }, i) => (
-            <button type="button" key={label} aria-pressed={selected === i} onClick={() => select(i)}>
-              <MessageCircle size={14} /> {label}
-            </button>
-          ))}
-        </div>
-        <div className="forest-note" aria-live="polite">
-          <p>{note.question}</p>
-          <blockquote>{note.passage}</blockquote>
-        </div>
-        <Link href={`/writeups/dft-string/#${note.anchor}`} prefetch={false} className="flex items-center">
-          Jump to passage <ArrowUpRight size={15} />
-        </Link>
-      </div>
-    </Demo>
+    <Screenshots name="Drawbridge desktop app" initial={2} captures={[
+      {
+        label: "Passage",
+        path: "/drawbridge/select.webp",
+        width: 1650, height: 1074,
+        alt: "A sentence highlighted in Forest networks.pdf with options to add a Markdown document or ask for an explanation.",
+        caption: "Select a sentence in the PDF to start a note or ask a question.",
+      },
+      {
+        label: "Region",
+        path: "/drawbridge/region.webp",
+        width: 1650, height: 1074,
+        alt: "A selection rectangle around the illustration of trees and their roots in the PDF.",
+        caption: "For a diagram or a scanned page, draw a box around the part you’re interested in.",
+      },
+      {
+        label: "Chat",
+        path: "/drawbridge/conversation.webp",
+        width: 2160, height: 1149,
+        alt: "Drawbridge showing a highlighted passage in The Wood Wide Web beside the question “What does this connection tell us?”",
+        caption: "A question beside the passage that prompted it. This example uses Drawbridge’s offline mock provider.",
+      },
+      {
+        label: "Notes",
+        path: "/drawbridge/markdown.webp",
+        width: 2160, height: 1149,
+        alt: "Field notes.md open beside the conversation. Both branches appear under Forest networks.pdf in the explorer.",
+        caption: "The Markdown note and the chat both sit under the paper in the file explorer.",
+      },
+    ]} />
   );
 }

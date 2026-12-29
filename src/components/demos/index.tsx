@@ -9,6 +9,7 @@ const demos = {
   drawbridge: dynamic(() => import("./drawbridge").then((m) => m.Drawbridge)),
   arenas: dynamic(() => import("./arenas").then((m) => m.Arenas)),
   routes: dynamic(() => import("./alwayspcn").then((m) => m.AlwaysPCN)),
+  streams: dynamic(() => import("./stream-screens").then((m) => m.StreamScreens)),
   labels: dynamic(() => import("./stream-to-print").then((m) => m.StreamToPrint)),
   orders: dynamic(() => import("./order-book").then((m) => m.OrderBook)),
   particles: dynamic(() => import("./particle-box").then((m) => m.ParticleBox)),

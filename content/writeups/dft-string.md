@@ -2,7 +2,7 @@
 project: DFT String
 title: Wildcard matching with the FFT
 month: 2025-07
-description: Look for A?A in ABRACADABRA. Each question mark stands for one character. The two matches, ACA and ADA, share a letter. How can polynomial multiplication find them both?
+description: I could point to the exact line where our CUDA code compared two characters. With the fast Fourier transform, I couldn’t see where the matching happened. Then all the matches appeared at once.
 source: https://github.com/StanleyNeoh/StanleyNeoh.github.io/tree/master/src/components/writeups/dft
 tools: [TypeScript, Fourier transforms, Three.js]
 demo: search
@@ -10,7 +10,11 @@ published: true
 featured: false
 ---
 
-I count offsets from zero. Each bar is a mismatch score, and a green dot marks an exact match. The two green dots sit just two places apart even though the pattern is three letters long.
+This started with [Cu-Dna](/writeups/cu-dna/), a parallel programming assignment. We could check lots of pairs of strings at once on a GPU. For a single pair, the best method I knew could still take quadratic work. Did we really have to make all those comparisons?
+
+When I found out you could do the search by multiplying polynomials, it felt like magic. I built these diagrams so you can follow a single match all the way through the calculation and see where the others come from.
+
+Try `A?A` in `ABRACADABRA`. A question mark stands for one character. The two green dots in the [search](#demo) mark `ACA` and `ADA` at offsets 3 and 5, counting from zero. The two windows share an A.
 
 The nine diagrams below use the same inputs. Use **Edit inputs** at any step to try your own text, or **Use sample** to return to `ABRACADABRA` and `A?A`. If you want the raw numbers, open **Inspect the calculation** in the [search](#demo).
 
@@ -55,7 +59,11 @@ $$
 (U * V)_k = \sum_{i=\max(0,k-n+1)}^{\min(m-1,k)} u_i\,v_{k-i}
 $$
 
-Here’s the trick. Reverse the text to get $R$. If $k=n-1-a$, then $R_{k-i}$ is exactly $T_{a+i}$. The two indices now add up to $k$. We can compute all the scores with two products.
+Here’s the trick. Reverse the text to get $R$. If $k=n-1-a$, then $R_{k-i}$ is exactly $T_{a+i}$. The two indices now add up to $k$.
+
+Take the first match, `ACA`. Its letters are at positions 3, 4 and 5. Reversing the eleven-letter text puts them at 7, 6 and 5. Pair them with positions 0, 1 and 2 of the pattern. Now $0+7=1+6=2+5=7$. **Everything for that one alignment lands in the coefficient of $x^7$.** The same multiplication collects the terms for `ADA` at $x^5$.
+
+We can compute all the scores with two products.
 
 $$
 \begin{aligned}
@@ -153,5 +161,7 @@ Choose **Edit inputs** and replace `?` with `C`. The first match stays at 3. At 
 ```demo
 score
 ```
+
+That’s the bit I wanted to see when I first learnt this. We picked out coefficient 7 to explain one match, but coefficient 5 was already there. We never had to slide the pattern over to `ADA` and start again.
 
 For the derivation of the FFT and its inverse, see [CP-Algorithms](https://cp-algorithms.com/algebra/fft.html).

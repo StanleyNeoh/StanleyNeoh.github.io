@@ -1,48 +1,70 @@
 ---
 project: StreamToPrint
 icon: /stream-to-print/icon.webp
-title: Which comments should the printer see?
+title: The order that never reached the printer
 month: 2026-12
-description: During a Facebook Live sale, “A17 x2” can be an order. We built an iPhone app that picks it out of the chat and prints the buyer’s name, item and quantity on a thermal label.
+description: My brother’s friend sells on Facebook Live. I built an iPhone app that turns a comment like “A17 x2” into a label he can print while walking around the warehouse.
 site: https://streamtoprint.ankvale.com/
 tools: [SwiftUI, PostgreSQL, Bluetooth, Webhooks, Regular expressions]
-demo: labels
+demo: streams
 published: true
 featured: true
 ---
 
-## A second pair of eyes
+## I had the order. Who placed it?
 
-One of my brother’s friends sells things on Facebook Live. He’d hold up an item, give it a code and move on to the next one. People placed orders in the comments, right alongside questions about colours, sizes and prices.
+It used to take two people to run a sale. While one held up an item and called out the code, the other watched the comments and wrote down who wanted what. My brother’s friend already had a little thermal printer. Could we get the orders straight onto it?
 
-That took two people. While one person was on camera, someone else had to watch the chat and write down who wanted what. My brother’s friend asked if we could get those orders onto the little thermal printer he already had.
+My brother took on the project and handed development over to me. I was the sole developer from then on. He handled communications and looked for contracts. This was early 2025. I’d never built a desktop app or a native iOS app, and I’d never touched Facebook’s API. Even getting hold of a comment felt ambitious.
 
-## What counts as an order?
+For the streams we tried, I could find the broadcast as a video and read its [comments](https://developers.facebook.com/docs/graph-api/reference/video/comments). I could see `A17 x2`. The field I couldn’t get was the buyer’s name, which was pretty much the whole point of the label.
 
-Say the seller asks viewers to type the item code followed by `x` and the quantity. Both `A17 x2` and `Is A17 still available?` mention the same item. Only the first one should use up a label.
+We needed Meta to review the app and approve the access we were requesting. I remember the first review taking about 20 days. We’d missed a separate request for [Business Asset User Profile Access](https://docs.mixpost.app/services/social/facebook/app-review/). We submitted it again and waited roughly another 20 days.
 
-The app lets the seller pair a **regular expression** with a **print format**. This is the rule I used for the `x` example.
+## It worked until we tried a live sale
+
+While we waited, I wrote JavaScript to pick the comments and names out of the page as it loaded. I tried running Playwright with headless Chromium on a server. I also built a desktop app with Chromium embedded, so it could collect comments locally and print over USB.
+
+It worked often enough to be encouraging. Then we tried it during a sale and some orders fell through. Had the page timed out? Was my script looking in the wrong place? By the time I heard about a missing order, I had very little to go on.
+
+There was an even more basic problem. A USB cable was fine when we first discussed the project. In the warehouse, the seller wanted to carry the printer around with him. I’d effectively tethered a handheld printer to a desk.
+
+## Starting again with a phone and a server
+
+I moved collection onto a server I controlled. One container ran a worker for active streams. Another served the website and API. They shared a PostgreSQL database. Now I had somewhere to look at logs and a way to fix collection issues without needing the seller’s device.
+
+```demo
+printing
+```
+
+I adapted a community GraphQL client that could fetch comments without running the whole page in Chromium. The delay came down, although I had to slow the requests down when I hit rate limits. Once the app was approved, I could use Meta’s official Graph API for the Page the seller authorised. I kept a switch between the two collectors.
+
+I built the iPhone app in SwiftUI. The two [screens above](#demo) show where the seller signs in with Facebook and where he sets up the printer. The app fetches comments from my API, checks the seller’s rules and sends matching labels over Bluetooth.
+
+The little Phomemo printer didn’t come with an API I could use. Other developers had already documented parts of the printer protocol on GitHub. With their work and help from GPT-6.3 Astra, I worked out the commands I needed and wrapped them in a small printing API.
+
+The **Printer** tab lets him scan for an M110, preview a label and print a test. With 30 × 20 mm stickers, it helps to see the bounding box before sending a whole stream of orders to the roll.
+
+## Which comments deserve a label?
+
+Here’s a small example of the filter using sample comments. Try `B04 +3`. At first it goes nowhere. Switch the order format to `A17 +2` and the same comment produces a label. That’s a perfectly good reason for a working printer to stay quiet.
+
+```demo
+labels
+```
+
+The seller can pair a regular expression with a print layout. Here’s the rule behind the `x` example.
 
 ```regex
 ^([A-Z][0-9]{2})\s*x\s*([1-9][0-9]?)$
 ```
 
-The first pair of parentheses captures the item code, `A17`. The second captures the quantity, `2`. The `^` and `$` anchors require the entire comment to match, so even `Do you have A17 x2?` fails the test.
+The first group picks out the item code and the second picks out the quantity. Requiring the entire comment to match keeps `Do you have A17 x2?` off the printer. The buyer’s name comes from the comment’s author.
 
-The buyer’s name comes from the comment’s author. The print format tells the app where to put those three fields on the label. Try selecting `B04 +3` in the [sample comments](#demo), then change the filter to accept a plus sign. The same comment now produces a label.
+## What I needed after the sale
 
-## Where the comments go
+By December 2026, my brother’s friend had used StreamToPrint for **at least 13 live sales**. I’d started out wondering how to fetch a comment. The question I ended up caring about was how to account for one particular comment hours after the stream ended.
 
-We ran two containers. One served the website and the API. The other ran a worker that collected comments from active broadcasts. They shared a PostgreSQL database, which also held the account and admin data.
+I couldn’t borrow his phone and printer every time something went wrong. I had to learn what to log on the server and how to read crash reports from a phone I didn’t have in front of me. I now think about what I’d need to reconstruct a failure while I’m deciding which part of an application should do the work.
 
-The worker had two ways to fetch comments. We adapted a mock GraphQL client from a public repository with some help from AI. We also got approval from Meta to use Facebook’s API for Pages that the seller authorises.
-
-Keeping collection on the server gave us one place to check whether a stream was still receiving comments. If the printer went quiet, we could first check whether the order had reached our API.
-
-## The last metre
-
-We wrote the iOS app in SwiftUI. The seller starts a stream in the app, pairs the **Phomemo M110S** over Bluetooth and chooses the filters. The phone fetches comments from our API, applies the rules and sends matching labels to the printer.
-
-We found a project that had already reverse-engineered the printer’s protocol. We wrapped it in a small printing API. The app passes it a formatted label and the wrapper handles the Bluetooth commands.
-
-The printer was our first use for the feed. Other clients can receive signed batches of comments through a [webhook](https://streamtoprint.ankvale.com/docs). One could send orders straight into a fulfilment system. For my brother’s friend, the useful output was a slip of paper with a name on it.
+Keeping the feed separate from the printer had another benefit. Other clients can receive signed batches of comments through a [webhook](https://streamtoprint.ankvale.com/docs). The seller can take his phone and printer wherever the next order is.

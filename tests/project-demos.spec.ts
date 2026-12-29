@@ -4,9 +4,30 @@ test("StreamToPrint only makes a label for a complete order in the chosen format
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("./writeups/stream-to-print/");
   await expect(page.getByRole("link", { name: "Open app" })).toHaveAttribute("href", "https://streamtoprint.ankvale.com/");
+  const screens = page.getByRole("group", { name: "StreamToPrint on iPhone" });
+  for (const name of ["Streams", "Printer"]) {
+    const option = screens.getByRole("button", { name, exact: true });
+    await option.click();
+    await expect(option).toHaveAttribute("aria-pressed", "true");
+    const link = screens.getByRole("link", { name: `View ${name} screenshot at full size` });
+    const src = await link.getAttribute("href");
+    expect(src).toContain(`/stream-to-print/${name.toLowerCase()}.png`);
+    await expect(link.getByRole("img")).toHaveAttribute("src", src!);
+    expect(await link.getByRole("img").evaluate(async (el: HTMLImageElement) => {
+      await el.decode();
+      return [el.naturalWidth, el.naturalHeight];
+    })).toEqual([921, 2000]);
+  }
+  await page.setViewportSize({ width: 900, height: 780 });
+  await expect(screens.getByRole("img")).toHaveCount(2);
+  await page.setViewportSize({ width: 320, height: 720 });
   const preview = page.getByRole("status", { name: "Thermal label" });
   const fields = preview.locator(".label-buyer, strong");
   await expect(fields).toHaveText(["Mei Tan", "A17", "2"]);
+  await page.getByRole("button", { name: /theme/ }).click();
+  for (const field of await fields.all()) {
+    await expect(field).toHaveCSS("color", "rgb(36, 36, 33)");
+  }
   await page.getByRole("button", { name: /Is A17 still available/ }).click();
   await expect(preview).toContainText("No label");
   await page.getByRole("button", { name: /Priya/ }).click();
@@ -71,17 +92,25 @@ test("touching a price then buying shows the execution price", async ({ browser,
   await page.close();
 });
 
-test("linked notes take the reader to the relevant DFT explanation", async ({ page }) => {
+test("Drawbridge uses the desktop captures and explains how a follow-up branches", async ({ page }) => {
   await page.goto("./writeups/drawbridge/");
-  const jump = page.getByRole("link", { name: "Jump to passage" });
-  await expect(jump).toHaveAttribute("href", /#two-convolutions$/);
-  await page.getByRole("button", { name: "Score" }).click();
-  await expect(jump).toHaveAttribute("href", /#why-zero-means-a-match$/);
-  await page.getByRole("button", { name: "Padding" }).click();
-  await expect(page.locator(".forest-note")).toContainText("16 points");
-  await jump.click();
-  await expect(page).toHaveURL(/writeups\/dft-string\/?#why-pad-with-zeros$/);
-  await expect(page.locator("#why-pad-with-zeros")).toBeInViewport();
+  const gallery = page.getByRole("figure", { name: "Drawbridge desktop app" });
+  const image = gallery.getByRole("img");
+  for (const [label, file] of [["Chat", "conversation"], ["Notes", "markdown"], ["Passage", "select"], ["Region", "region"]]) {
+    const button = gallery.getByRole("button", { name: label });
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    const src = await image.getAttribute("src");
+    expect(src).toContain(`/drawbridge/${file}.webp`);
+    await expect(gallery.getByText("Full size")).toHaveAttribute("href", src!);
+    await image.evaluate((el: HTMLImageElement) => el.decode());
+  }
+  const tree = page.getByRole("figure", { name: "Example reading tree" });
+  await expect(tree).toContainText("selected reply");
+  await tree.getByRole("button", { name: /Why scale/ }).click();
+  await expect(tree).toContainText("nearby pages");
+  await tree.getByRole("button", { name: /My notes/ }).click();
+  await expect(tree).toContainText("rectangle around the attention diagram");
 });
 
 test("Kinetic Overcharge shows ten distinct arena images and supports keyboard navigation", async ({ page, request }) => {

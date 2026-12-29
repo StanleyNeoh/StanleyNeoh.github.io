@@ -1,9 +1,9 @@
 ---
 project: Kinetic Overcharge
 cover: /kinetic-overcharge/cover.webp
-title: Designing a chase in three dimensions
+title: The kick that turned a glide into flight
 month: 2026-12
-description: I’m developing a first-person flight game for up to eight players. Dive to gain speed, skim a wall, then flare your wings and watch the player behind you fly past.
+description: In secondary school, my friends and I discovered we could fly by dropping an item in Minecraft. Years later I wanted to see if I could get that same feeling back in a multiplayer game of our own.
 source: https://github.com/StanleyNeoh/kinetic-overcharge
 tools: [Godot 4, GDScript, Multiplayer]
 demo: arenas
@@ -11,22 +11,60 @@ published: true
 featured: true
 ---
 
-## The shortest line can cost you time
+## We’d already flown past the explosion
 
-Imagine two pilots approaching a gate on a ledge. One flies straight towards it. The other drops below the gate, builds speed in the dive, then pulls up. The second pilot travels further. The interesting question is who carries more speed through the **next** gate.
+Elytra had just come out. My friends and I spent a lot of time gliding around, trying to see how far we could go. We could trade speed for a bit of height, but sooner or later we’d have to land. This was before you could use a firework to give yourself a boost.
 
-That’s the trade I wanted in Kinetic Overcharge. At the start of a run you’re looking for the next opening. On the second run you’re already thinking about the angle you’ll leave it at.
+I can’t remember the exact version. On Java Edition, that puts the game somewhere between [1.9](https://minecraft.wiki/w/Java_Edition_1.9), which introduced elytra, and 1.11. [Firework propulsion arrived in 1.11.1](https://minecraft.wiki/w/Elytra#History) in December 2016.
 
-## One arena, three ways to read it
+We’d been playing with command blocks. Whenever we dropped a particular item, a creeper would spawn at the item and explode immediately. Then we tried dropping it **while gliding**.
 
-In Explore, you can drop into the wind tunnel beneath Overcharge or trace the channel that turns Freefall’s waterwheel. Time trials put gates into those spaces. There are five courses in each of the ten arenas, so a landmark you found while wandering can become a reference point for a fast line.
+By the time the item fell, I’d flown past it. The explosion went off behind me, gave me a kick and suddenly I had enough speed to pull up. I could climb, glide, drop another item and keep flying.
 
-In Pursuit, a fast line has another cost. A player behind you can see where you’re going. Flaring your wings near a turn can make them overshoot, trading away speed to break the chase.
+I loved how smooth it felt. I was constantly working against gravity and I could feel how much momentum I had left. I’d have happily spent the whole afternoon just flying around.
 
-## Testing the space a pilot occupies
+We built a city with obstacles at street level and high up in the air. We wanted players to fight on the ground, take off and give chase through the buildings. We came up with three classes, Hacker, Rogue and Operator, and spent a lot of time seeing what we could get command blocks to do. I hadn’t learnt to program yet. Looking back, that was a pretty good indication I’d enjoy it.
 
-A gap can look wide enough from a first-person camera and still catch a pilot’s shoulder. The game uses a shared 1.8-metre movement capsule for the different pilots. The access checks look for a connected route to marked locations with that capsule, while the walking checks exercise routes from both ends.
+## Five steps out, five steps back
 
-That gives me a useful split when a route fails. First check that the space is traversable. Then fly the line and see whether the player has time to read the turn.
+We revisited the game years later, by which time Minecraft had [tridents and Loyalty](https://www.minecraft.net/en-us/article/minecraft-snapshot-18w07a). One of my favourite things we made on that visit was a homing missile.
 
-The [arena atlas](https://github.com/StanleyNeoh/kinetic-overcharge/tree/master/v2/docs/studies/arena-plans) covers the layouts and courses. The [game guide](https://github.com/StanleyNeoh/kinetic-overcharge/tree/master/v2/game) explains the controls and how to run V2.
+A trident could return to its owner. We made the other player the owner and put a creeper with a one-tick fuse on top. The returning trident could pass through a wall, which was less useful. The trick was that the creeper would get knocked off. Once the two had separated far enough, we could trigger the explosion and clear them both. It looked like a hit on the wall.
+
+We still wanted the player to have to aim. I remember finding a very clever way of testing for that online. For each potential target, we moved the command’s execution point five steps in the direction we were looking. From there we faced the target and stepped backwards five steps. If we were looking straight at them, we’d be right back where we started.
+
+```demo
+aim
+```
+
+The player stayed put throughout. We checked which return points fell within a small radius of the player, then picked the closest qualifying opponent. That was the player we’d set as the owner of the trident.
+
+## Two versions of the same memory
+
+In mid-December 2026, a friend and I got talking about how good AI coding tools had become. Could we finally make this as a standalone game? We each had a go.
+
+He used Muse and DeepSeek. In a surprisingly short time he had a good-looking browser game with peer-to-peer play and voice chat. The bit that really got me was that the whole thing fit into **one HTML file**, roughly 10,000 lines long.
+
+I used Godot and GPT-6.3 Astra. I could play my first version, but we had to run a separate server and I had no voice chat. Joining my friend’s game was so easy that I went back and worked on that part of mine. V2 now supports WebRTC rooms, direct hosting and voice chat.
+
+![A pilot gliding through a gate between concrete towers in the original Godot game.](/kinetic-overcharge/glide-v1.png "An early flight through the V1 course. The ten arena previews at the top of this page are from V2.")
+
+## What I kept in Godot
+
+I spent about a week going back and forth between prompting, generating concept art with AI and playing the game. The thing I kept coming back to was that kick.
+
+In [V2’s flight code](https://github.com/StanleyNeoh/kinetic-overcharge/blob/v2.2.2/v2/game/pilot.gd#L276-L306), diving builds speed, climbing spends it and a fast turn needs more room. Pull up too steeply and you can stall. The [rear boost](https://github.com/StanleyNeoh/kinetic-overcharge/blob/v2.2.2/v2/game/pilot.gd#L450-L465) adds to your existing velocity. It normally costs 10 HP and delays healing. If you skim close to terrain, the pulse is 35% stronger. That gives me a reason to risk squeezing through a gap at speed.
+
+The Operator still has a homing missile. [Acquiring a lock](https://github.com/StanleyNeoh/kinetic-overcharge/blob/v2.2.2/v2/game/team_combat.gd#L1883-L1935) starts with the visible opponent closest to the centre of your aim, within 25°. Keep them visible and within 35° for 0.2 seconds. The missile leads a moving target, has a limited turning rate and loses guidance when the target breaks line of sight. Those buildings are quite useful when you’re being chased.
+
+[The game](https://github.com/StanleyNeoh/kinetic-overcharge/tree/master/v2/game) supports up to eight players. Hacker, Rogue and Operator all have wings and a grapple. There’s team combat, Pursuit and [five time trials in each of the ten arenas](https://github.com/StanleyNeoh/kinetic-overcharge/tree/master/v2/docs/studies/arena-plans). On a first run I’m usually looking for the next gate. On the second I’m already thinking about the angle I’ll leave it at.
+
+## How long do I want the AI to work on its own?
+
+On [Drawbridge](/writeups/drawbridge/) I found [Matt Pocock’s skills](https://github.com/mattpocock/skills) useful for getting an idea out of my head, breaking it into issues and letting an agent work through them while I did something else. I hardly used that workflow on this game.
+
+Part of it was that the model sometimes made a better decision than I would have. Writing down exactly how I wanted a feature implemented could get in its way. The other part was that testing meant playing a game with my friends. I actually wanted to try each change as soon as it was ready.
+
+There’s a cost to waiting until the end of a long run to test everything. A later change might undo an earlier one. When an AI writes both the feature and the regression test, I still have to decide whether the test checks the thing I care about.
+
+I haven’t found one workflow I’d use for everything. For this project, a test can tell me that a boost added the right amount of velocity. I still want to fly through that gap myself.

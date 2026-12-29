@@ -2,13 +2,13 @@
 
 [Home](https://stanleyneoh.github.io/) · [Experience](https://stanleyneoh.github.io/experience/) · [Projects](https://stanleyneoh.github.io/projects/) · [Write-ups](https://stanleyneoh.github.io/writeups/)
 
-My portfolio starts with a question. Where does `A?A` match in `ABRACADABRA`? You can slide the pattern along the text, then follow the calculation through [nine interactive diagrams](content/writeups/dft-string.md).
+My portfolio opens with a short introduction and the three latest write-ups. Each article starts with a project I worked on, the question behind it and what I learnt along the way.
 
 ## Built from my phone
 
 I ran **T3 Code on my VPS** and connected to it from my phone. I shared my résumé, a photo and a design brief with **GPT-6.3 Astra**. I reviewed screenshots on my phone and sent feedback in chat and voice notes. The VPS ran the editor, Next.js development server, Chromium tests and production builds.
 
-I picked the notebook layout so the first thing people could do was try a small piece of my work. The drawing on the front page and the article use the same [pattern alignment component](src/components/writeups/dft/alignment.tsx).
+I recorded the stories behind the projects as voice notes. The write-ups pair them with screenshots from the applications and diagrams you can try, including [nine steps through wildcard matching with the FFT](content/writeups/dft-string.md).
 
 ## Start locally
 
@@ -44,7 +44,7 @@ Write the article here.
 ```
 
 1. Edit the title, month (`YYYY-MM`) and description. Those are the only required fields. Use `month` for this value because Jekyll expects a complete calendar date in its reserved `date` field.
-2. Write ordinary Markdown. Second-level headings (`##`) generate the contents list. Tables, code fences, inline maths (`$x^2$) and display maths (`$$`) work. Put images in `public/` and reference them with `![Description](/folder/file.webp)`.
+2. Write ordinary Markdown. Second-level headings (`##`) generate the contents list. Tables, code fences, inline maths (`$x^2$`) and display maths (`$$`) work. Put images in `public/` and reference them with `![Description](/folder/file.webp)`. For a full-size link and visible caption, put `![Description](/folder/file.webp "Caption")` on a line of its own.
 3. Set `published: true` and reload [Write-ups](http://localhost:3000/writeups/). To preview locally before publishing, set it to true in your working copy. A file with `published: false` is excluded from the site, including the sitemap. Drafts committed to a public repository are still visible on GitHub.
 4. Commit and push to `master` to publish. Leaving out `published` also publishes the article, so keep the explicit flag while drafting.
 
@@ -61,7 +61,7 @@ source: https://github.com/StanleyNeoh/alwayspcn
 tools: [TypeScript, Leaflet, OpenStreetMap]
 ```
 
-Projects need a name and at least one public HTTPS link (`site` or `source`). The Projects page uses the article’s description and links back to the full write-up. Set `featured: false` to keep it in Write-ups alone. For artwork, use `cover` for a screenshot or `icon` for a square app icon, as in [StreamToPrint](content/writeups/stream-to-print.md). Both paths start at `public/`. The `tools` list supplies optional keywords. Both indexes sort by month, newest first.
+Projects need a name and at least one public HTTPS link (`site` or `source`). The Projects page uses the article’s description and links back to the full write-up. Set `featured: false` to leave it off Projects. The homepage automatically shows the three newest published articles, even if they have no project or preview. For artwork, use `cover` for a screenshot or `icon` for a square app icon, as in [StreamToPrint](content/writeups/stream-to-print.md). Both paths start at `public/`. The `tools` list supplies optional keywords. Entries sort by month, newest first, then alphabetically by filename within a month.
 
 ### Interactive examples
 
@@ -74,7 +74,7 @@ For diagrams inside an article, the [Markdown renderer](src/lib/writeups/markdow
 | Change | File |
 | --- | --- |
 | Name, contact details, work history and navigation | [portfolio.ts](src/lib/portfolio.ts) |
-| Introduction and homepage puzzle | [page.tsx](src/app/page.tsx) and [matching-note.tsx](src/components/home/matching-note.tsx) |
+| Introduction and recent write-ups | [page.tsx](src/app/page.tsx) and [list.tsx](src/components/writeups/list.tsx) |
 | Education | [education.tsx](src/app/experience/education.tsx) |
 | Projects and articles | [Markdown files](content/writeups/) |
 | Type, colours and light/dark themes | [globals.css](src/app/globals.css) |

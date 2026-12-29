@@ -25,7 +25,7 @@ test("write-ups use month-only metadata without Jekyll’s reserved date field",
     new Date(`${month}-15`).toLocaleDateString("en-GB", { month: "long", year: "numeric" })));
 });
 
-test("the notebook has a matching puzzle, direct routes and a downloadable résumé", async ({ page, request }) => {
+test("the notebook introduces recent writing, the archive and a downloadable résumé", async ({ page, request }) => {
   await page.goto("./");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Stanley Neoh");
   await expect(page.locator(".bio")).toContainText("D1 Asia team at Citadel Securities");
@@ -37,19 +37,23 @@ test("the notebook has a matching puzzle, direct routes and a downloadable résu
   const pdf = await request.get(resume!);
   expect(pdf.headers()["content-type"]).toContain("application/pdf");
   expect((await pdf.body()).equals(readFileSync("public/Stanley_Neoh_Resume.pdf"))).toBe(true);
-  await expect(page.locator(".note-end")).toContainText("Match at offset 3");
-  await page.getByRole("button", { name: "Next offset" }).click();
-  await expect(page.locator(".note-end")).toContainText("No match at offset 4");
-  const slider = page.getByRole("slider", { name: "Pattern position" });
-  await slider.press("ArrowRight");
-  await expect(page.locator(".note-end")).toContainText("Match at offset 5");
-  await slider.press("Home");
-  await page.getByRole("button", { name: "Previous offset" }).click();
-  await expect(slider).toHaveValue("8");
-  await page.getByRole("link", { name: "Read the maths" }).click();
-  await expect(page).toHaveURL(/\/writeups\/dft-string\/?$/);
+  const recent = page.getByRole("region", { name: "Recent write-ups" });
+  const expected = [...published].sort((a, b) =>
+    b.month.localeCompare(a.month) || a.slug.localeCompare(b.slug)).slice(0, 3);
+  await expect(recent.getByRole("heading", { level: 3 })).toHaveText(expected.map((post) => post.title));
+  await expect(page.getByRole("slider")).toHaveCount(0);
+  for (const { slug, title } of expected) {
+    const link = recent.getByRole("link").filter({ hasText: title });
+    await expect(link).toHaveAttribute("href", new RegExp(`^${basePath}/writeups/${slug}/?$`));
+  }
+  await recent.locator(".post-row").first().click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(expected[0].title);
   await expect(page.locator(".nav-link[aria-current]")).toHaveText("Write-ups");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Wildcard matching with the FFT");
+  await page.getByRole("link", { name: "Home", exact: true }).click();
+  await recent.getByRole("link", { name: "All write-ups" }).click();
+  await expect(page.locator(".post-row")).toHaveCount(published.length);
+  await page.locator(".post-row").filter({ hasText: "Wildcard matching with the FFT" }).click();
+  await expect(page).toHaveURL(/\/writeups\/dft-string\/?$/);
 });
 
 test("Projects shows precisely the published, featured write-ups with their public links", async ({ page }) => {
@@ -130,6 +134,7 @@ test("the text, project links and equations are accessible without JavaScript", 
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
   await page.goto("./");
   await expect(page.locator(".portrait")).toBeVisible();
+  await expect(page.locator(".recent .post-row")).toHaveCount(Math.min(3, published.length));
   await page.getByRole("link", { name: "Projects", exact: true }).click();
   await expect(page.locator(".project-links")).toHaveCount(projects.length);
   await page.goto("./writeups/dft-string/");
@@ -142,7 +147,7 @@ if (process.env.PAGES_URL) {
   const site = new URL(process.env.PAGES_URL);
   site.pathname = site.pathname.replace(/\/?$/, "/");
   test("the Pages export serves canonical metadata, images and local write-up links under its base path", async ({ page, request }) => {
-    for (const route of ["", "projects/", "experience/", "writeups/", "writeups/dft-string/"]) {
+    for (const route of ["", "projects/", "experience/", "writeups/", ...published.map(({ slug }) => `writeups/${slug}/`)]) {
       await page.goto(`./${route}`);
       const url = new URL(route, site).href;
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", url);

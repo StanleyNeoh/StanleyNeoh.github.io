@@ -9,14 +9,34 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import remarkRehype from "remark-rehype";
 import rehypeKatex from "rehype-katex";
+import { ProjectDemo } from "@/components/demos";
 import { ButterflyExplorer } from "@/components/writeups/dft/butterfly-explorer";
 import { CombinedScore, Convolution, Padding, Pairing } from "@/components/writeups/dft/coefficients";
 import { Forward, Inverse, Multiply } from "@/components/writeups/dft/transform-steps";
 import { Spectrum } from "@/components/writeups/dft/spectrum";
+import { AimDiagram } from "@/components/writeups/figures/aim";
+import { Detour } from "@/components/writeups/figures/detour";
+import { MoveFlow, PrintFlow } from "@/components/writeups/figures/flow";
+import { ForestDiagram } from "@/components/writeups/figures/forest";
+import { OrderRace } from "@/components/writeups/figures/order-race";
+import { PackedStrings } from "@/components/writeups/figures/packed";
+import { RomTrace } from "@/components/writeups/figures/rom";
+import { TransferTimings } from "@/components/writeups/figures/transfers";
+import "@/components/writeups/figures/figures.css";
 import { publicPath } from "@/lib/public-path";
 
 // Articles are local Markdown, never executable JSX. Only these named embeds are allowed.
 const embeds = {
+  aim: AimDiagram,
+  detour: Detour,
+  forest: ForestDiagram,
+  printing: PrintFlow,
+  winningMove: MoveFlow,
+  rom: RomTrace,
+  labels: () => <ProjectDemo demo="labels" />,
+  orderRace: OrderRace,
+  packed: PackedStrings,
+  transfers: TransferTimings,
   scoring: Pairing,
   convolution: Convolution,
   spectrum: Spectrum,
@@ -58,6 +78,24 @@ export function renderMarkdown(markdown: string) {
         if (!Object.hasOwn(embeds, name)) throw new Error(`Unknown write-up demo: ${name}`);
         const Embed = embeds[name as keyof typeof embeds];
         return <Embed key={i} />;
+      }
+    }
+
+    // A standalone Markdown image with a title gets a visible caption.
+    if (node.type === "element" && node.tagName === "p" && node.children.length === 1) {
+      const image = node.children[0];
+      if (image.type === "element" && image.tagName === "img" && typeof image.properties.title === "string") {
+        const { title, src, alt } = image.properties;
+        const url = localUrl(String(src));
+        return (
+          <figure className="story-figure photo" key={i}>
+            <a href={url}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img loading="lazy" src={url} alt={String(alt ?? "")} />
+            </a>
+            <figcaption>{title}</figcaption>
+          </figure>
+        );
       }
     }
 

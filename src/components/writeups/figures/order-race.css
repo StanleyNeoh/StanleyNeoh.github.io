@@ -1,0 +1,16 @@
+.race-options { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+.order-race table { margin-block: 16px; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.order-race table :is(td, th) { font-weight: 440; padding-block: 11px; }
+.order-race table th { font-weight: 565; color: var(--foreground); }
+.order-race table th:first-child { width: 75px; text-align: center; color: var(--subtle); }
+.order-race thead th { background: var(--muted); }
+.order-race p { padding-left: 14px; border-left: 2px solid var(--accent); }
+@media (max-width: 600px) {
+  .order-race table :is(td, th) { padding: 9px 6px; }
+  .order-race table th:first-child { width: 42px; }
+}
+@media (scripting: none), print {
+  .race-options .figure-switch { display: flex; border: 0; }
+  .race-options .figure-switch button[aria-pressed=false] { display: none; }
+  .race-options .figure-switch button[aria-pressed=true] { padding: 0; color: var(--secondary); background: transparent; cursor: default; }
+}

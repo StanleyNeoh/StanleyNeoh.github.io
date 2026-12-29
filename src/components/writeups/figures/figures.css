@@ -1,0 +1,92 @@
+.story-figure {
+  break-inside: avoid;
+  margin-block: 30px;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -.008em;
+}
+.story-figure > figcaption {
+  margin-top: 14px;
+  color: var(--subtle);
+  font-size: 14px;
+  text-wrap: pretty;
+}
+.figure-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.figure-switch button { padding: 6px 13px; color: var(--secondary); font-size: 14px; border-radius: 5px; }
+.figure-switch button:hover { background: var(--muted); }
+.figure-switch button[aria-pressed=true] { background: var(--accent); color: var(--background); }
+.packed { max-width: 540px; margin-inline: auto; padding: 30px 10px 0; }
+.packed-data { display: flex; position: relative; font: 500 18px/1 var(--font-mono); }
+.packed-data div { position: relative; display: flex; background: var(--muted); }
+.packed-data div:nth-child(2) { background: var(--marker); color: var(--marked-ink); }
+.packed-data div::before, .packed-data::after {
+  content: "";
+  position: absolute;
+  height: calc(100% + 7px);
+  top: -7px;
+  left: 0;
+  width: 1px;
+  background: var(--subtle);
+}
+.packed-data small {
+  position: absolute;
+  top: -28px;
+  left: 0;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: var(--subtle);
+}
+.packed-data > small, .packed-data::after { left: 100%; }
+.packed-data span { flex: 1; text-align: center; padding: 14px 0; }
+.transfer-times { padding-block: 20px; border-block: 1px solid var(--edge); font-variant-numeric: tabular-nums; }
+.timing-heading { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.timing-pair { margin-top: 16px; }
+.timing-row { display: grid; grid-template-columns: 5em 1fr 5em; align-items: center; gap: 10px; margin-top: 5px; }
+.timing-row > :last-child { text-align: right; }
+.timing-track { background: var(--muted); }
+.timing-track span { display: block; height: 11px; background: var(--subtle); }
+.timing-row:last-child .timing-track span { background: var(--accent); }
+@media (max-width: 600px) {
+  .story-figure { margin-block: 24px; font-size: 14px; }
+  .story-figure > figcaption { font-size: 13px; }
+  .figure-switch button { padding-inline: 9px; font-size: 13px; }
+  .timing-row { gap: 6px; font-size: 13px; }
+}
+@media (scripting: none), print {
+  .figure-switch { display: none; }
+  .timing-track { print-color-adjust: exact; }
+}
+.story-figure.photo img { margin-inline: auto; border-radius: 6px; }
+.story-figure.photo figcaption { text-align: center; }
+:is(.aim, .detour) { max-width: 570px; margin-inline: auto; padding: 20px 0; border-block: 1px solid var(--edge); }
+:is(.aim, .detour) label { display: grid; grid-template-columns: auto 1fr 3ch; align-items: center; gap: 14px; }
+:is(.aim, .detour) input { min-width: 0; width: 100%; height: 38px; accent-color: var(--accent); cursor: pointer; }
+:is(.aim, .detour) label, :is(.aim, .detour) p { font-variant-numeric: tabular-nums; }
+:is(.aim, .detour) p { margin-top: 8px; }
+@media (scripting: none), print { :is(.aim, .detour) input { display: none; } }
+.winning-move { display: grid; grid-template-columns: 44% 1fr; gap: 5%; align-items: center; margin-block: 30px; break-inside: avoid; }
+.winning-move .flow { margin: 0; }
+.flow { container-type: inline-size; }
+.flow ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; padding-block: 22px; border-block: 1px solid var(--edge); }
+.flow ol li { position: relative; margin: 0; }
+.flow svg { color: var(--accent); }
+.flow strong { display: block; margin-block: 10px 6px; }
+.flow .flow-arrow { position: absolute; color: var(--subtle); right: -6px; top: 2px; }
+@media (max-width: 680px) {
+  .winning-move { grid-template-columns: 1fr; gap: 20px; }
+  .winning-move a { max-width: 330px; margin-inline: auto; }
+}
+@container (max-width: 640px) {
+  .flow ol { grid-template-columns: auto; gap: 27px; }
+  .flow ol li { padding-left: 38px; }
+  .flow strong { margin-block: 0 3px; }
+  .flow svg:first-child, .flow .flow-arrow { position: absolute; left: 0; top: 0; }
+  .flow .flow-arrow { transform: rotate(90deg); left: 2px; top: auto; bottom: -15px; }
+}

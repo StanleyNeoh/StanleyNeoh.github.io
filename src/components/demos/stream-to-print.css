@@ -1,4 +1,8 @@
 .label-demo {
+  margin-block: 24px;
+  color: var(--foreground);
+  font-size: 16px;
+  line-height: 1.5;
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   border: 1px solid var(--border);
@@ -104,7 +108,7 @@
   font-size: 12px;
 }
 .label-pair span + span { text-align: right; }
-.label-pair strong { display: block; font-size: 26px; line-height: 1.2; font-weight: 620; }
+.order-label .label-pair strong { color: inherit; display: block; font-size: 26px; line-height: 1.2; font-weight: 620; }
 .label-skip {
   align-content: center;
   width: 200px;

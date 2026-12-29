@@ -1,12 +1,15 @@
 import Image from "next/image";
-import { MatchingNote } from "@/components/home/matching-note";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { WriteupList } from "@/components/writeups/list";
 import { getWriteups } from "@/lib/writeups/catalog";
 import { profile } from "@/lib/portfolio";
 import portrait from "./stanley-neoh.webp";
 import "./home.css";
 
 export default function Home() {
-  const hasSearch = getWriteups().some(({ info }) => info.slug === "dft-string");
+  const recent = getWriteups().slice(0, 3).map(({ info }) => info);
+
   return (
     <>
       <div className="identity flex items-center">
@@ -16,11 +19,25 @@ export default function Home() {
           <p>Quant developer · Singapore</p>
         </div>
       </div>
-      <p className="bio">
-        At WorldQuant, I researched trading signals in financial text. In 2027 I’ll join the
-        D1 Asia team at Citadel Securities to work on high-frequency trading in C++.
-      </p>
-      {hasSearch && <MatchingNote />}
+      <div className="bio">
+        <p>
+          At WorldQuant, I researched trading signals in financial text. In 2027 I’ll join the
+          D1 Asia team at Citadel Securities to work on high-frequency trading in C++.
+        </p>
+        <p>
+          This is my notebook for the things I build outside work, from a route planner
+          for my bike rides to a flight game I first played with friends in secondary school.
+        </p>
+      </div>
+      {recent.length > 0 && (
+        <section className="recent" aria-labelledby="recent-title">
+          <div className="recent-heading flex items-center justify-between">
+            <h2 id="recent-title">Recent write-ups</h2>
+            <Link href="/writeups/" className="text-link">All write-ups <ArrowRight size={16} /></Link>
+          </div>
+          <WriteupList posts={recent} recent />
+        </section>
+      )}
     </>
   );
 }
