@@ -10,7 +10,7 @@ const title = "Kinetic Overcharge field kit";
 const description = "Game captures, concept art and 3D models from V1 and V2, including a time trial in every arena.";
 export const metadata = pageMetadata(fieldKitPath, title, description);
 
-const repository = "https://github.com/StanleyNeoh/kinetic-overcharge/tree/v2.2.2";
+const repository = "https://github.com/StanleyNeoh/kinetic-overcharge/tree/v2.2.3";
 
 export default function FieldKit() {
   return (
@@ -27,6 +27,7 @@ export default function FieldKit() {
 
       <section id="gameplay" aria-labelledby="gameplay-title">
         <h2 id="gameplay-title">Gameplay</h2>
+        <p>Watch <Link className="text-link" href={`${gamePath}#demo`}>Cobalt Run and King of the Hill</Link> in motion, or step through individual frames below.</p>
         <Gallery label="Gameplay captures" collections={sessions} selector="Session" />
       </section>
 

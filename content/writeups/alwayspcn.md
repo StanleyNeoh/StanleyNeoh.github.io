@@ -3,10 +3,10 @@ project: AlwaysPCN
 cover: /alwayspcn/cover.webp
 title: How far would you cycle to avoid a road?
 month: 2026-06
-description: On the way home from Toa Payoh, my friends and I took a longer route that felt faster. I built AlwaysPCN so I could see how much extra distance it would cost me to stay on Singapore’s park connectors.
+description: The longer ride home from Toa Payoh felt faster. I built AlwaysPCN to see how much farther I’d have to cycle to stay on Singapore’s park connectors. Now I can follow the route on my phone.
 site: https://alwayspcn.ankvale.com/
 source: https://github.com/StanleyNeoh/alwayspcn
-tools: [TypeScript, Leaflet, OpenStreetMap]
+tools: [TypeScript, MapLibre, OpenStreetMap, Bun]
 demo: routes
 published: true
 featured: true
@@ -30,13 +30,15 @@ I came across [PCN and Cycling Paths Singapore](https://pcncyclingsingapore.word
 
 Two paths can look like they meet on a map even when their endpoints have slightly different coordinates. To a routing algorithm, those last few decimal places can put the paths in completely separate networks.
 
-The [network builder](https://github.com/StanleyNeoh/alwayspcn/blob/b217b2001398106e8bfd7ea5f8b84e4ee5414726/alwayspcn/scripts/build-network.mjs#L41-L129) reads the connector data from KML, rounds coordinates to five decimal places and reuses vertices with the same rounded coordinates. I combined that with [roads from OpenStreetMap](https://github.com/StanleyNeoh/alwayspcn/blob/b217b2001398106e8bfd7ea5f8b84e4ee5414726/alwayspcn/scripts/build-roads.mjs#L17-L81). There’s also an optional [clustering step](https://github.com/StanleyNeoh/alwayspcn/blob/b217b2001398106e8bfd7ea5f8b84e4ee5414726/alwayspcn/src/lib/cluster-graph.ts#L29-L262) that uses a quadtree to find nearby points.
+In the first version I rounded the coordinates to five decimal places, reused matching points and combined the paths with roads from OpenStreetMap. There’s also the opposite problem. A bridge can pass right over a road. How do I know I can get from one to the other?
+
+The [graph I use now](https://github.com/StanleyNeoh/alwayspcn/blob/1845e78b95f766c98e6642733fdf229c725cb33b/pipelines/national.md#from-ways-to-links) follows shared junctions in OpenStreetMap and keeps bridges and tunnels separate where they cross at different levels. I can also turn on [map layers from NParks, LTA and URA](https://github.com/StanleyNeoh/alwayspcn/blob/1845e78b95f766c98e6642733fdf229c725cb33b/data/README.md#government-layers). Those help me see what’s nearby. They don’t add connections to the graph.
 
 ## What is a kilometre of road worth?
 
-I used [Dijkstra’s algorithm](https://github.com/StanleyNeoh/alwayspcn/blob/b217b2001398106e8bfd7ea5f8b84e4ee5414726/alwayspcn/src/lib/routing.ts#L170-L205). For each stretch, I multiply its length by a weight for that kind of path. The search picks the route with the lowest total cost.
+I use [Dijkstra’s algorithm](https://github.com/StanleyNeoh/alwayspcn/blob/1845e78b95f766c98e6642733fdf229c725cb33b/web/routing/compact.ts#L134-L189). For each stretch, I multiply its length by a weight for that kind of path. The search picks the route with the lowest total cost.
 
-By default, a kilometre on a park connector costs 0.5 and a kilometre on a major road costs 2.5. That means I’d be willing to ride almost five kilometres on a connector to avoid one kilometre of road.
+With the [default weights](https://github.com/StanleyNeoh/alwayspcn/blob/1845e78b95f766c98e6642733fdf229c725cb33b/web/routing/penalties.ts), a kilometre of riding on a park connector costs 0.5 and a kilometre on a major road costs 2.5. That means I’d be willing to ride almost five kilometres on a connector to avoid one kilometre of road.
 
 ```demo
 detour
@@ -44,22 +46,30 @@ detour
 
 Watching the route change as I moved the sliders was one of my favourite parts of building this. If I’d gone too far out of my way to avoid a road, I could ease off the penalty until I found a ride I liked. Someone else could start with the same two pins and make a completely different choice.
 
-## What the percentage leaves out
+By default the search runs on my device and gives me [up to three suggestions](https://github.com/StanleyNeoh/alwayspcn/blob/1845e78b95f766c98e6642733fdf229c725cb33b/web/routing/README.md#calculation). To find another way home, the planner temporarily makes the stretches it’s already picked more expensive and searches again. It then compares the routes using my original weights.
 
-The [two screenshots](#demo) show a separate trip, from the edge of MacRitchie Reservoir to Punggol. With the default weights, AlwaysPCN found a **17.8 km** route and reported **98.7%** on the network. Set all seven weights to one and the trip drops to **11.7 km**, with a network share of **3.9%**. That’s a 6.1 km detour I can decide on before I set off.
+## How much of the ride would I spend walking?
 
-Look closely at the purple stretches near the start of the longer route. They’re part of the **Future Network**. The [percentage](https://github.com/StanleyNeoh/alwayspcn/blob/b217b2001398106e8bfd7ea5f8b84e4ee5414726/alwayspcn/src/lib/routing.ts#L229-L247) counts those planned paths alongside park connectors and cycling paths. The grey dashed lines on the shorter route are inferred links across gaps between the two maps. Two points being close together doesn’t guarantee there’s a crossing between them.
+The [two maps above](#demo) show a separate trip, from the edge of MacRitchie Reservoir to Punggol. I kept both pins in place and changed the weights.
 
-I’d also love to know about climbs and traffic lights. They’re two of the reasons I built this, and the current weights don’t measure either directly.
+With all six weights set to one, the first suggestion is **15.1 km**. Look at the orange dashes. I’d have to get off and push my bike for **7.8 km**. That’s more than half the trip.
+
+With the defaults, the trip comes to **16.7 km**. I’d go an extra 1.6 km, but I’d only have to push for **934 m**. The planner estimates 75 minutes for the longer route and 127 for the shorter one. It [assumes](https://github.com/StanleyNeoh/alwayspcn/blob/1845e78b95f766c98e6642733fdf229c725cb33b/web/routing/solve.ts#L98-L102) I cycle at 250 metres a minute and walk at 80. It still doesn’t know about the hill in Serangoon or how long I’ll spend at the lights.
+
+The green stretches are known park connectors. They account for **58%** of the longer route and **31%** of the shorter one. Purple covers everything else, including stretches where the map doesn’t say whether I’m on a connector. The orange dashes can appear on either colour. Whenever I have to dismount, the planner uses the footpath weight.
 
 ## Back on the bike
 
 This was my first big experiment in letting AI handle almost all the implementation. I deliberately spent very little time looking at the code. I kept catching myself wanting to take over. If I decided in advance that it couldn’t do something, I’d never find out whether it could.
 
-I did take the bike out on a route [AlwaysPCN](https://alwayspcn.ankvale.com/) suggested. The map gave me a good idea of what to expect while I was still at home. Once I was cycling, the web app was awkward to use. A mobile app is next on my list.
+I did take the bike out on a route [AlwaysPCN](https://alwayspcn.ankvale.com/) suggested. The map gave me a good idea of what to expect while I was still at home. Once I was cycling, I found that first web app awkward to use. I wanted the planner to be one part of a bigger cycling app, something I could use both to plan a ride at home and to find my way once I was on the bike.
 
-The map can go out of date, too. AlwaysPCN works from a snapshot of the network I downloaded when I built it. If a path marked as **Future Network** opens tomorrow, AlwaysPCN will still show it as a plan.
+Now I can look up a place or a postal code on my phone, choose a walking or cycling route and tap **Start navigation**. With the browser tab visible, I can see the next turn and how far I have left. If I miss the turn, [the phone works out a new route](https://github.com/StanleyNeoh/alwayspcn/blob/1845e78b95f766c98e6642733fdf229c725cb33b/web/routing/README.md#live-navigation-on-the-web) through my remaining stops.
 
-I’m looking at two datasets on data.gov.sg, [NParks’ Park Connector Loop](https://data.gov.sg/datasets/d_a69ef89737379f231d2ae93fd1c5707f/view) and [LTA’s Cycling Path Network](https://data.gov.sg/datasets/d_8f468b25193f64be8a16fa7d8f60f553/view). I’d like to have a scheduled job check for new releases and rebuild the graph when the data changes.
+```demo
+phoneRoutes
+```
 
-Eventually I’d like the park connector planner to be one part of a bigger cycling app, something I can use both to plan a ride at home and to find my way once I’m on the bike.
+The first map was a snapshot I’d downloaded when I built it. There’s now a [refresh job](https://github.com/StanleyNeoh/alwayspcn/blob/1845e78b95f766c98e6642733fdf229c725cb33b/docs/network-operations.md#run-a-refresh) that checks data.gov.sg and OpenStreetMap for changes. A fresh map still can’t tell me if someone’s put up a diversion this morning.
+
+The [Android and iOS versions](https://github.com/StanleyNeoh/alwayspcn/tree/1845e78b95f766c98e6642733fdf229c725cb33b/native) are still in development. They share the route calculation with the web app. For now I can take the directions with me in the same browser tab.

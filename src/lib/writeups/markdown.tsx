@@ -22,6 +22,7 @@ import { MoveFlow, PrintFlow } from "@/components/writeups/figures/flow";
 import { ForestDiagram } from "@/components/writeups/figures/forest";
 import { OrderRace } from "@/components/writeups/figures/order-race";
 import { PackedStrings } from "@/components/writeups/figures/packed";
+import { PhoneRoutes } from "@/components/writeups/figures/phone-routes";
 import { RomTrace } from "@/components/writeups/figures/rom";
 import { TransferTimings } from "@/components/writeups/figures/transfers";
 import "@/components/writeups/figures/figures.css";
@@ -33,6 +34,7 @@ const embeds = {
   nightShift: () => <Gallery label="Night Shift time trial" collections={[nightShift]} />,
   pilotDesigns: () => <Gallery label="Pilot design iterations" collections={[pilotDesigns]} />,
   detour: Detour,
+  phoneRoutes: PhoneRoutes,
   forest: ForestDiagram,
   printing: PrintFlow,
   winningMove: MoveFlow,

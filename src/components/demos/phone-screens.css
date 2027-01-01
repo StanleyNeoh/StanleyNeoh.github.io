@@ -1,0 +1,23 @@
+.phone-screens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 228px));
+  justify-content: center;
+  gap: clamp(12px, 4vw, 34px);
+  break-inside: avoid;
+}
+.phone-screens a { display: block; cursor: zoom-in; text-align: center; }
+.phone-screens img { width: 100%; height: auto; border-radius: 5% / 2.3%; border: 1px solid var(--edge); }
+.phone-screens .text-link { min-height: 42px; font-size: 14px; }
+.phone-screens a:hover .text-link { text-decoration: underline; text-underline-offset: 4px; }
+.phone-screens .capture-options, .phone-screens .text-link span + span { display: none; }
+@media screen and (max-width: 550px) and (scripting: enabled) {
+  .phone-screens { grid-template-columns: 1fr; gap: 0; }
+  .phone-screens figure { max-width: min(72vw, 252px); margin-inline: auto; }
+  .phone-screens .capture-options { display: grid; }
+  .phone-screens figure[data-selected=false], .phone-screens .text-link span:first-child { display: none; }
+  .phone-screens .text-link span + span { display: inline; }
+}
+@media print {
+  .phone-screens { grid-template-columns: repeat(2, 35mm); }
+  .phone-screens svg { display: none; }
+}

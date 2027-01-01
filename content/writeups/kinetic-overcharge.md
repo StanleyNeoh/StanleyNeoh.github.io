@@ -3,10 +3,12 @@ project: Kinetic Overcharge
 cover: /kinetic-overcharge/cover.webp
 title: The kick that turned a glide into flight
 month: 2026-12
-description: In secondary school, my friends and I discovered we could fly by dropping an item in Minecraft. Years later I wanted to see if I could get that same feeling back in a multiplayer game of our own.
+description: In secondary school, my friends and I discovered we could fly by dropping an item in Minecraft. Years later I tried to get that same kick into a first-person Godot game for up to eight players.
+site: https://kinetic-overcharge.ankvale.com/
+siteLabel: Game site
 source: https://github.com/StanleyNeoh/kinetic-overcharge
-tools: [Godot 4, GDScript, Multiplayer]
-demo: arenas
+tools: [Godot 4, GDScript, WebRTC]
+demo: gameplay
 published: true
 featured: true
 ---
@@ -45,7 +47,7 @@ In mid-December 2026, a friend and I got talking about how good AI coding tools 
 
 He used Muse and DeepSeek. In a surprisingly short time he had a good-looking browser game with peer-to-peer play and voice chat. The bit that really got me was that the whole thing fit into **one HTML file**, roughly 10,000 lines long.
 
-I used Godot and GPT-6.3 Astra. I could play my first version, but we had to run a separate server and I had no voice chat. Joining my friend’s game was so easy that I went back and worked on that part of mine. V2 now supports WebRTC rooms, direct hosting and voice chat.
+I used Godot and GPT-6.3 Astra. I could play my first version, but we had to run a separate server and I had no voice chat. Joining my friend’s game was so easy that I went back and worked on that part of mine. V2 now supports [WebRTC rooms, direct hosting and voice chat](https://github.com/StanleyNeoh/kinetic-overcharge/blob/v2.2.3/v2/game/README.md#L67-L84).
 
 ![A pilot gliding towards a ring between concrete towers with both wings out.](/kinetic-overcharge/glide-v1.png "My first Godot version, V1. From behind the pilot you can see how much room the wings take up between the buildings.")
 
@@ -55,7 +57,7 @@ I used Godot and GPT-6.3 Astra. I could play my first version, but we had to run
 
 I spent about a week going back and forth between prompting, generating concept art with AI and playing the game. The thing I kept coming back to was that kick.
 
-In [V2’s flight code](https://github.com/StanleyNeoh/kinetic-overcharge/blob/v2.2.2/v2/game/pilot.gd#L276-L306), diving builds speed, climbing spends it and a fast turn needs more room. Pull up too steeply and you can stall. The [rear boost](https://github.com/StanleyNeoh/kinetic-overcharge/blob/v2.2.2/v2/game/pilot.gd#L450-L465) adds to your existing velocity. It normally costs 10 HP and delays healing. If you skim close to terrain, the pulse is 35% stronger. That gives me a reason to risk squeezing through a gap at speed.
+In [V2’s flight code](https://github.com/StanleyNeoh/kinetic-overcharge/blob/v2.2.3/v2/game/pilot.gd#L297-L327), diving builds speed, climbing spends it and a fast turn needs more room. Pull up too steeply and you can stall. The [rear boost](https://github.com/StanleyNeoh/kinetic-overcharge/blob/v2.2.3/v2/game/pilot.gd#L478-L493) adds to your existing velocity. It normally costs 10 HP and delays healing. If you skim close to terrain, the pulse is 35% stronger. That gives me a reason to risk squeezing through a gap at speed.
 
 Here’s what that looks like on **Night Shift**, a time trial in Neon District. Switch between **Glide** and **Boost** and watch the two numbers at the bottom of the screen. There’s about a third of a second between those frames.
 
@@ -63,11 +65,17 @@ Here’s what that looks like on **Night Shift**, a time trial in Neon District.
 nightShift
 ```
 
-The Operator still has a homing missile. [Acquiring a lock](https://github.com/StanleyNeoh/kinetic-overcharge/blob/v2.2.2/v2/game/team_combat.gd#L1883-L1935) starts with the visible opponent closest to the centre of your aim, within 25°. Keep them visible and within 35° for 0.2 seconds. The missile leads a moving target, has a limited turning rate and loses guidance when the target breaks line of sight. Those buildings are quite useful when you’re being chased.
+The Operator still has a homing missile. [Acquiring a lock](https://github.com/StanleyNeoh/kinetic-overcharge/blob/v2.2.3/v2/game/team_combat.gd#L2013-L2066) starts with the visible opponent closest to the centre of your aim, within 25°. Keep them visible and within 35° for 0.2 seconds. The [missile](https://github.com/StanleyNeoh/kinetic-overcharge/blob/v2.2.3/v2/game/team_combat.gd#L1623-L1645) leads a moving target, has a limited turning rate and loses guidance when the target breaks line of sight. Those buildings are quite useful when you’re being chased.
 
 ![A missile inbound alert above an opponent at the far end of the V2 training range.](/kinetic-overcharge/field-kit/v2-missile.webp "The receiving end of the lock-on in V2. The training range lets you practise breaking line of sight.")
 
-[The game](https://github.com/StanleyNeoh/kinetic-overcharge/tree/master/v2/game) supports up to eight players. Hacker, Rogue and Operator all have wings and a grapple. There’s team combat, Pursuit and [five time trials in each of the ten arenas](https://github.com/StanleyNeoh/kinetic-overcharge/tree/master/v2/docs/studies/arena-plans). On a first run I’m usually looking for the next gate. On the second I’m already thinking about the angle I’ll leave it at.
+Hacker, Rogue and Operator all have wings and a grapple. While I’m reeling in, I can now see [where I’d swing if I stopped reeling](https://github.com/StanleyNeoh/kinetic-overcharge/blob/v2.2.3/v2/game/README.md#L13-L15). I can keep the line attached and open my wings halfway through the turn.
+
+There’s team combat, Pursuit and [five time trials in each of the ten arenas](https://github.com/StanleyNeoh/kinetic-overcharge/tree/v2.2.3/v2/docs/studies/arena-plans). On a first run I’m usually looking for the next gate. On the second I’m already thinking about the angle I’ll leave it at.
+
+Choose **Flight** in the [demo above](#demo) and pause Cobalt Run three seconds in. You can see the blue ring of the third gate through the yellow ring of the second.
+
+You can [download V2 for Windows, macOS or Linux](https://kinetic-overcharge.ankvale.com/#download) and try a course solo, or play in teams of up to four with friends and bots.
 
 ## The same three pilots
 

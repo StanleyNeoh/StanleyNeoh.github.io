@@ -21,12 +21,13 @@ const frontMatter = z.strictObject({
   project: z.string().trim().min(1).optional(),
   source: httpsUrl.optional(),
   site: httpsUrl.optional(),
+  siteLabel: z.string().trim().min(1).default("Open app"),
   cover: projectImage.optional(),
   icon: projectImage.optional(),
   tools: z.array(z.string().min(1)).default([]),
   published: z.boolean().default(true),
   featured: z.boolean().default(false),
-  demo: z.enum(["drawbridge", "arenas", "routes", "streams", "labels", "search", "orders", "particles", "chip8", "pattern"]).optional(),
+  demo: z.enum(["drawbridge", "gameplay", "arenas", "routes", "streams", "labels", "search", "orders", "particles", "chip8", "pattern"]).optional(),
 }).refine((post) => !post.featured || (post.project && (post.source || post.site)), {
   message: "Featured projects need a project name and a public source or site URL.",
 });

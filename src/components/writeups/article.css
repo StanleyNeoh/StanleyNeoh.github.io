@@ -90,10 +90,14 @@
   .article-diagram figcaption { font-size: 13px; }
 }
 @media (max-width: 380px) {
-  .article-byline { gap: 6px 10px; font-size: 12px; }
-  .article-byline .text-link { gap: 4px; }
+  .article-byline { gap: 6px; font-size: 12px; }
+  .article-byline .text-link { gap: 4px; font-size: inherit; }
+  .article-byline span, .article-byline time { gap: 6px; }
   .article-byline span::before { margin: 0; }
   .article-nav { column-gap: 10px; }
+}
+@media (max-width: 350px) {
+  .article-byline .text-link svg { display: none; }
 }
 @media print {
   .article-nav, .article-end, .article-byline a, .article-byline span::before { display: none; }

@@ -58,10 +58,10 @@ featured: true
 site: https://alwayspcn.ankvale.com/
 cover: /alwayspcn/cover.webp
 source: https://github.com/StanleyNeoh/alwayspcn
-tools: [TypeScript, Leaflet, OpenStreetMap]
+tools: [TypeScript, MapLibre, OpenStreetMap, Bun]
 ```
 
-Projects need a name and at least one public HTTPS link (`site` or `source`). The Projects page uses the article’s description and links back to the full write-up. Set `featured: false` to leave it off Projects. The homepage automatically shows the three newest published articles, even if they have no project or preview. For artwork, use `cover` for a screenshot or `icon` for a square app icon, as in [StreamToPrint](content/writeups/stream-to-print.md). Both paths start at `public/`. The `tools` list supplies optional keywords. Entries sort by month, newest first, then alphabetically by filename within a month.
+Projects need a name and at least one public HTTPS link (`site` or `source`). The site link says **Open app** unless you set `siteLabel`, as in [Kinetic Overcharge](content/writeups/kinetic-overcharge.md). The Projects page uses the article’s description and links back to the full write-up. Set `featured: false` to leave it off Projects. The homepage automatically shows the three newest published articles, even if they have no project or preview. For artwork, use `cover` for a screenshot or `icon` for a square app icon, as in [StreamToPrint](content/writeups/stream-to-print.md). Both paths start at `public/`. The `tools` list supplies optional keywords. Entries sort by month, newest first, then alphabetically by filename within a month.
 
 ### Interactive examples
 
@@ -76,7 +76,7 @@ For diagrams inside an article, the [Markdown renderer](src/lib/writeups/markdow
 | Name, contact details, work history and navigation | [portfolio.ts](src/lib/portfolio.ts) |
 | Introduction and recent write-ups | [page.tsx](src/app/page.tsx) and [list.tsx](src/components/writeups/list.tsx) |
 | Education | [education.tsx](src/app/experience/education.tsx) |
-| Organisation logos and game captures | [Media sources](docs/portfolio-media.md) |
+| Organisation logos, app screenshots and gameplay videos | [Media sources](docs/portfolio-media.md) |
 | Kinetic Overcharge field kit | [Page](src/app/writeups/kinetic-overcharge/field-kit/page.tsx) and [image collections](src/app/writeups/kinetic-overcharge/field-kit/collections.ts) |
 | Projects and articles | [Markdown files](content/writeups/) |
 | Type, colours and light/dark themes | [globals.css](src/app/globals.css) |

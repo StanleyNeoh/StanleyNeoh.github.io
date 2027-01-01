@@ -55,7 +55,7 @@ export default async function Article({ params }: PageProps<"/writeups/[slug]">)
             </details>
           )}
           {info.path === gamePath && <Link className="text-link" href={fieldKitPath}>Field kit</Link>}
-          {info.site && <a className="text-link" href={info.site}>Open app <ArrowUpRight size={15} /></a>}
+          {info.site && <a className="text-link" href={info.site}>{info.siteLabel} <ArrowUpRight size={15} /></a>}
           {info.source && <a className="text-link" href={info.source}>GitHub <ArrowUpRight size={15} /></a>}
         </nav>
       )}

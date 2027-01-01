@@ -17,7 +17,7 @@ const nodes = {
     title: "My notes.md",
     kind: "Markdown",
     location: "A rectangle around the attention diagram in the PDF.",
-    context: "This is a file on disk. Following the reference takes me back to the figure I was studying.",
+    context: "This is a Markdown file. Jump to anchor takes me back to the figure I was studying.",
   },
   chat: {
     icon: MessageCircle,

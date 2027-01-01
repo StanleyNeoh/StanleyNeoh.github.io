@@ -22,10 +22,17 @@ test("the routing illustration shows both choices and the equal-cost threshold",
   const diagram = page.getByRole("figure", { name: "A choice between two routes" });
   const weight = diagram.getByRole("slider", { name: /Road weight/ });
   await expect(diagram.getByRole("status")).toContainText("4 km connector");
-  for (let i = 0; i < 5; i++) await weight.press("ArrowLeft");
+  await weight.press("ArrowLeft");
+  await expect(weight).toHaveValue("2.45");
+  for (let i = 0; i < 9; i++) await weight.press("ArrowLeft");
+  await expect(weight).toHaveValue("2");
   await expect(diagram.getByRole("status")).toContainText("Same cost");
   await weight.press("Home");
+  await expect(weight).toHaveValue("0.1");
   await expect(diagram.getByRole("status")).toContainText("1 km road");
+  await weight.press("End");
+  await expect(weight).toHaveValue("5");
+  await expect(diagram.getByRole("status")).toContainText("4 km connector");
 });
 
 test("the aim illustration returns to the starting point with perfect aim", async ({ page }) => {

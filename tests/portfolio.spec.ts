@@ -60,7 +60,7 @@ test("the notebook introduces recent writing, the archive and a downloadable ré
 test("Projects shows precisely the published, featured write-ups with their public links", async ({ page }) => {
   await page.goto("./projects/");
   await expect(page.locator(".project")).toHaveCount(projects.length);
-  for (const { project, slug, source, site, icon, cover } of projects) {
+  for (const { project, slug, source, site, siteLabel = "Open app", icon, cover } of projects) {
     const item = page.locator(".project").filter({ has: page.getByRole("heading", { name: project, exact: true }) });
     await expect(item.locator(".project-links a").first()).toHaveAttribute("href", new RegExp(`/writeups/${slug}/?$`));
     if (icon || cover) {
@@ -69,7 +69,7 @@ test("Projects shows precisely the published, featured write-ups with their publ
       await image.evaluate((el: HTMLImageElement) => el.decode());
     }
     if (source) await expect(item.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", source);
-    if (site) await expect(item.getByRole("link", { name: /Open app/ })).toHaveAttribute("href", site);
+    if (site) await expect(item.getByRole("link", { name: `${siteLabel} for ${project}` })).toHaveAttribute("href", site);
   }
   for (const project of projects) {
     await page.getByRole("link", { name: `Read write-up for ${project.project}` }).click();
@@ -155,6 +155,15 @@ test("the text, project links and equations are accessible without JavaScript", 
   await page.goto("./writeups/dft-string/");
   await expect(page.locator(".article-copy .katex-display").first()).toBeVisible();
   await expect(page.getByText("Where the FFT helps", { exact: true }).last()).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("./writeups/alwayspcn/");
+  await expect(page.getByRole("link", { name: "View equal weights" })).toHaveAttribute("href", /\/distance\.webp$/);
+  await expect(page.getByRole("group", { name: "AlwaysPCN on a phone" }).getByRole("img")).toHaveCount(2);
+  await page.goto("./writeups/drawbridge/");
+  await expect(page.getByRole("link", { name: "View git" })).toHaveAttribute("href", /\/terminal\.webp$/);
+  await page.goto("./writeups/kinetic-overcharge/");
+  await expect(page.locator("video[controls]")).toHaveAttribute("src", /\/flight\.mp4$/);
+  await expect(page.getByRole("link", { name: "Watch King of the Hill" })).toHaveAttribute("href", /\/battle\.mp4$/);
   await page.goto("./writeups/kinetic-overcharge/field-kit/");
   const atlas = page.getByRole("figure", { name: "Arena studies and time trials" });
   const flights = atlas.getByRole("link", { name: "Flight", exact: true });
@@ -178,8 +187,9 @@ if (process.env.PAGES_URL) {
       expect(image?.split("?")[0]).toBe(new URL("opengraph-image.png", site).href);
       await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", image!);
       expect((await request.get(new URL(image!).pathname)).ok()).toBe(true);
-      const local = await page.locator('a[href^="/"],img[src^="/"]').evaluateAll(items =>
-        items.map((item) => (item.getAttribute("href") || item.getAttribute("src"))!));
+      const local = await page.locator('a, img, video, track').evaluateAll(items =>
+        items.flatMap((item) => ["href", "src", "poster"].map((key) => item.getAttribute(key) ?? ""))
+          .filter((url) => url.startsWith("/")));
       for (const href of local) expect(href.startsWith(site.pathname), href).toBe(true);
     }
   });

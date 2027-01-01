@@ -7,6 +7,7 @@ import "./demos.css";
 // Only load the demo selected by this write-up. Each key matches a front matter value.
 const demos = {
   drawbridge: dynamic(() => import("./drawbridge").then((m) => m.Drawbridge)),
+  gameplay: dynamic(() => import("./gameplay").then((m) => m.Gameplay)),
   arenas: dynamic(() => import("./arenas").then((m) => m.Arenas)),
   routes: dynamic(() => import("./alwayspcn").then((m) => m.AlwaysPCN)),
   streams: dynamic(() => import("./stream-screens").then((m) => m.StreamScreens)),

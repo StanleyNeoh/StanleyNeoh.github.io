@@ -30,7 +30,7 @@ export default function Projects() {
               </Link>
               {info.site && (
                 <a className="text-link" href={info.site} target="_blank" rel="noopener noreferrer">
-                  Open app <ArrowUpRight size={15} className="arrow-out" />
+                  {info.siteLabel} <ArrowUpRight size={15} className="arrow-out" />
                   <span className="sr-only"> for {info.project}</span>
                 </a>
               )}
