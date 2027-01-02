@@ -12,11 +12,11 @@ I recorded the stories behind the projects as voice notes. The write-ups pair th
 
 ## Start locally
 
-Use Node.js 24 and npm.
+Install [Bun](https://bun.com/docs/installation) 1.4.2, the version pinned in `package.json`.
 
 ```sh
-npm ci
-npm run dev
+bun install --frozen-lockfile
+bun run dev
 ```
 
 Open [localhost:3000](http://localhost:3000). The site uses Next.js, TypeScript and Tailwind CSS. Framer Motion moves the pattern and Three.js projects the Fourier spectrum onto SVG. Fonts, photos, screenshots and the calculations all live in the project.
@@ -24,7 +24,7 @@ Open [localhost:3000](http://localhost:3000). The site uses Next.js, TypeScript 
 ## Write a new article
 
 ```sh
-npm run writeup -- "A faster backtest"
+bun run writeup "A faster backtest"
 ```
 
 This creates `content/writeups/a-faster-backtest.md` as a draft. You can also create a Markdown file directly from your phone in [content/writeups](content/writeups/). Use lowercase filenames with hyphens. The filename becomes the URL.
@@ -88,17 +88,17 @@ The résumé is a public copy with the academic results removed. It contains my 
 ## Checks and deployment
 
 ```sh
-npm run lint
-npm run typecheck
-npx playwright install chromium --only-shell
-npm test
-CI=true PAGES_URL=https://stanleyneoh.github.io npm test
+bun run lint
+bun run typecheck
+bun --bun playwright install chromium --only-shell
+bun run test
+CI=true PAGES_URL=https://stanleyneoh.github.io bun run test
 ```
 
-Playwright builds the site and serves it on port 3100. The two test runs exercise a Next.js server and the GitHub Pages export. They cover mobile layouts, keyboard and touch controls, theme persistence, project links, every published article and the FFT against a direct search.
+Use `bun run test` for the Playwright suite. The shorter `bun test` starts Bun’s built-in test runner. Playwright builds the site and serves it on port 3100. The two test runs exercise a Next.js server and the GitHub Pages export. They cover mobile layouts, keyboard and touch controls, theme persistence, project links, every published article and the FFT against a direct search.
 
 In [Settings → Pages](https://github.com/StanleyNeoh/StanleyNeoh.github.io/settings/pages), choose **GitHub Actions** as the source. Each push to `master` runs the [Pages workflow](.github/workflows/pages.yml), which builds, tests and deploys `out/`. This makes the portfolio’s `index.html` the root document and keeps the README on GitHub.
 
 If **Build with Jekyll** also runs on a push, check the Pages source. Publishing directly from the branch lets GitHub render the repository’s Markdown instead of serving the Next.js export.
 
-To build the static files alone, run `PAGES_URL=https://stanleyneoh.github.io npm run build`. Include the repository path in `PAGES_URL` when hosting under a subdirectory. For a Next.js server, leave `PAGES_URL` unset, set `SITE_URL` to the public origin and run `npm run build` followed by `npm start`.
+To build the static files alone, run `PAGES_URL=https://stanleyneoh.github.io bun run build`. Include the repository path in `PAGES_URL` when hosting under a subdirectory. For a Next.js server, leave `PAGES_URL` unset, set `SITE_URL` to the public origin and run `bun run build` followed by `bun run start`.

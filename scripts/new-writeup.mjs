@@ -8,7 +8,7 @@ const slug = title.normalize("NFKD").toLowerCase()
   .replace(/^-|-$/g, "");
 
 if (!slug) {
-  console.error('Provide a title with letters or digits, e.g. npm run writeup -- "A faster backtest"');
+  console.error('Provide a title with letters or digits, e.g. bun run writeup "A faster backtest"');
   process.exit(1);
 }
 
