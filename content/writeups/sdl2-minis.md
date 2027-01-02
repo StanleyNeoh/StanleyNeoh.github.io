@@ -1,9 +1,9 @@
 ---
-project: SDL Mini Projects
+project: SDL2 Mini Projects
 title: How a game of Pong led me to reinvent std::variant
 month: 2026-05
 description: I wanted an excuse to write more C++ and something I could show my friends. Between Connect Four, ParticleBox and Pong, I ended up thinking about event queues, cache locality and just how much work I could give the compiler.
-source: https://github.com/StanleyNeoh/sdl-minis
+source: https://github.com/StanleyNeoh/sdl2-minis
 tools: [C++20, SDL2, Dear ImGui, OpenMP]
 demo: particles
 published: true
