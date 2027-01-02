@@ -36,8 +36,8 @@ export function PrintFlow() {
 export function MoveFlow() {
   return (
     <div className="winning-move">
-      <a href={publicPath("/sdl-minis/connect-four.png")}>
-        <Image src={publicPath("/sdl-minis/connect-four.png")} width={500} height={500} unoptimized
+      <a href={publicPath("/sdl2-minis/connect-four.png")}>
+        <Image src={publicPath("/sdl2-minis/connect-four.png")} width={500} height={500} unoptimized
           alt="The Connect Four bot has won. Green dots mark the four blue discs in the third column." />
       </a>
       <Flow title="A winning move in Connect Four" steps={[

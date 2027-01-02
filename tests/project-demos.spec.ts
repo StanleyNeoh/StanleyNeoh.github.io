@@ -224,7 +224,7 @@ test("AlwaysPCN compares two full-size captures of the same endpoints", async ({
 
 test("the simulation, emulator and string examples work on their article pages", async ({ page }) => {
   const status = page.locator(".demo-note");
-  await page.goto("./writeups/sdl-minis/");
+  await page.goto("./writeups/sdl2-minis/");
   await page.getByRole("button", { name: "Add 12 particles" }).click();
   await expect(status).toContainText("76 particles");
   await page.locator(".particle-box").click();
