@@ -82,7 +82,7 @@
 .flow .flow-arrow { position: absolute; color: var(--subtle); right: -6px; top: 2px; }
 @media (max-width: 680px) {
   .winning-move { grid-template-columns: 1fr; gap: 20px; }
-  .winning-move a { max-width: 330px; margin-inline: auto; }
+  .winning-move a { min-width: 0; width: min(100%, 330px); margin-inline: auto; }
 }
 @container (max-width: 640px) {
   .flow ol { grid-template-columns: auto; gap: 27px; }

@@ -58,6 +58,17 @@ test("the ROM trace reads the fifth instruction and the original logo", async ({
   await expect(page.locator(".photo img")).toHaveAttribute("src", /\/chip8\/ibm-logo.png$/);
 });
 
+test("the Connect Four figure fits a narrow screen even if its screenshot fails to load", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.route("**/sdl2-minis/connect-four.png", (route) => route.fulfill({ status: 404 }));
+  await page.goto("./writeups/sdl2-minis/");
+  const image = page.getByRole("img", { name: /Connect Four bot/ });
+  await image.scrollIntoViewIfNeeded();
+  await expect(image).toHaveJSProperty("complete", true);
+  await expect(image).toHaveJSProperty("naturalWidth", 0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
 test("Cu-Dna compares the same implementations across both GPU partitions", async ({ page }) => {
   await page.goto("./writeups/cu-dna/");
   await expect(page.locator(".article-heading")).toContainText("CUDA");

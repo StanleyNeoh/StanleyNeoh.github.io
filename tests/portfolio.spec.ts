@@ -97,7 +97,13 @@ test("every published article has a direct route and working navigation on a sma
     await expect(page.locator(".article-byline time")).toHaveAttribute("datetime", month);
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator(".katex-error")).toHaveCount(0);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    const imageErrors = await page.locator('.article-copy img[src^="/"]').evaluateAll((images: HTMLImageElement[]) =>
+      Promise.all(images.map((image) => {
+        image.loading = "eager";
+        return image.decode().catch(() => image.src);
+      })));
+    expect(imageErrors.filter(Boolean), slug).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), slug).toBe(320);
     const missing = await page.locator('a[href^="#"]').evaluateAll((links) =>
       links.map((link) => link.getAttribute("href")!.slice(1)).filter((hash) => !document.getElementById(decodeURIComponent(hash))));
     expect(missing).toEqual([]);
